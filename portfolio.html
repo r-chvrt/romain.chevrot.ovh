@@ -2,13 +2,17 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Redirection vers Réalisations — Romain Chevrot</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=index.html#realisations">
-  <link rel="canonical" href="https://romain.chevrot.ovh/#realisations">
-  <script>window.location.replace("index.html#realisations");</script>
+  <title>Portfolio – Romain Chevrot</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://romain.chevrot.ovh/index.html#portfolio">
+  <meta http-equiv="refresh" content="0; url=index.html#portfolio">
+  <script>
+    // Garde les ancres historiques (aucune), sinon va à la section
+    var h = location.hash.toLowerCase();
+    location.replace('index.html' + ([].indexOf(h) !== -1 ? h : '#portfolio'));
+  </script>
 </head>
 <body>
-  <p>Redirection vers <a href="index.html#realisations">les réalisations de Romain Chevrot</a>…</p>
+  <p><a href="index.html#portfolio">Portfolio a déménagé sur la page d'accueil.</a></p>
 </body>
 </html>

@@ -2,18 +2,17 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Redirection vers Infra — Romain Chevrot</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infra – Romain Chevrot</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://romain.chevrot.ovh/index.html#infra">
   <meta http-equiv="refresh" content="0; url=index.html#infra">
-  <link rel="canonical" href="https://romain.chevrot.ovh/#infra">
   <script>
-    const hash = ["#ops", "#global", "#ia"].includes(window.location.hash.toLowerCase())
-      ? window.location.hash
-      : "#infra";
-    window.location.replace("index.html" + hash);
+    // Garde les ancres historiques (#ops, #ia, #global), sinon va à la section
+    var h = location.hash.toLowerCase();
+    location.replace('index.html' + (['#ops', '#ia', '#global'].indexOf(h) !== -1 ? h : '#infra'));
   </script>
 </head>
 <body>
-  <p>Redirection vers <a href="index.html#infra">la section Infra de Romain Chevrot</a>…</p>
+  <p><a href="index.html#infra">Infra a déménagé sur la page d'accueil.</a></p>
 </body>
 </html>
