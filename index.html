@@ -124,7 +124,7 @@
 
           <article class="card">
             <h3>Kubernetes &amp; OpenShift</h3>
-            <p>Déploiement déclaratif, gestion par opérateurs et migration de plateformes de production sans perte de service.</p>
+            <p>Déploiement déclaratif, gestion par opérateurs et migration de plateformes de production.</p>
             <ul class="tags">
               <li>Kubernetes</li>
               <li>OpenShift 4</li>
@@ -171,7 +171,6 @@
               <li>Migration de plateformes de production OpenShift 3.11 vers OpenShift 4 (inventaire, clusters, vagues MTC, adaptation CI/CD et supervision).</li>
             </ul>
           </div>
-          <p class="notice-missing">Dates, clients et employeurs non renseignés dans le dépôt — section prête à compléter.</p>
         </div>
       </div>
     </section>
@@ -339,11 +338,9 @@
 
         <!-- PANNEAU IA -->
         <div class="infra-panel" id="panel-ia" role="tabpanel" aria-labelledby="tab-ia">
-          <div class="stats-grid">
-            <div class="stat"><span class="stat-value">30</span><span class="stat-label">agents IA</span></div>
-            <div class="stat"><span class="stat-value">9</span><span class="stat-label">rôles</span></div>
-            <div class="stat"><span class="stat-value">8</span><span class="stat-label">modèles branchés</span></div>
-            <div class="stat"><span class="stat-value">1</span><span class="stat-label">harness</span></div>
+          <div class="stats-grid stats-2">
+            <div class="stat"><span class="stat-value">34</span><span class="stat-label">agents enregistrés</span></div>
+            <div class="stat"><span class="stat-value">31</span><span class="stat-label">équipiers (et 3 agents techniques)</span></div>
           </div>
 
           <div class="infra-block">
@@ -351,33 +348,33 @@
             <div class="flow-grid">
               <div class="flow-node">
                 <span class="flow-kind">modèles</span>
-                <strong>8 LLM</strong>
-                <span class="flow-sub">Claude, Gemini, GPT, DeepSeek</span>
+                <strong>Multi-modèles</strong>
+                <span class="flow-sub">fournisseurs branchés selon les tâches</span>
               </div>
               <div class="flow-node is-accent">
-                <span class="flow-kind">harness</span>
-                <strong>hermes-agent</strong>
+                <span class="flow-kind">plateforme</span>
+                <strong>OpenBot &amp; hermes-agent</strong>
                 <span class="flow-sub">orchestration &amp; outils</span>
               </div>
               <div class="flow-node">
                 <span class="flow-kind">agents</span>
-                <strong>30 agents</strong>
-                <span class="flow-sub">répartis en équipes</span>
+                <strong>34 agents</strong>
+                <span class="flow-sub">31 équipiers · 3 techniques</span>
               </div>
               <div class="flow-node">
                 <span class="flow-kind">sortie</span>
                 <strong>Projets</strong>
-                <span class="flow-sub">code, design, docs, offres</span>
+                <span class="flow-sub">code, design, docs, infra</span>
               </div>
             </div>
           </div>
 
           <div class="infra-block">
             <h3>Les agents</h3>
-            <p class="block-sub">Des équipes par projet, avec un agent global qui crée les autres.</p>
+            <p class="block-sub">Des équipes organisées par projet, appuyées par 3 agents techniques (orchestrateurs Telegram et Discord, concepteur d'agents).</p>
             <div class="org-root">
-              <strong>Agent global</strong>
-              <p>Crée les nouveaux agents et réalise leur onboarding.</p>
+              <strong>Agents techniques (3)</strong>
+              <p>Orchestration des canaux Telegram et Discord, création et onboarding des nouveaux agents.</p>
             </div>
             <div class="tiles-grid">
               <div class="tile"><strong>Orchestrateurs</strong><p>Découpent le travail et coordonnent les équipes.</p></div>
@@ -391,47 +388,24 @@
             </div>
           </div>
 
-          <div class="infra-split">
-            <div class="infra-block">
-              <h3>Modèles actifs (nov. 2026)</h3>
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr><th>Modèle</th><th>Accès</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td><code>claude-opus-5-5</code></td><td>anthropic</td></tr>
-                    <tr><td><code>claude-sonnet-5-5</code></td><td>anthropic</td></tr>
-                    <tr><td><code>gpt-6.2-sol</code></td><td>codex</td></tr>
-                    <tr><td><code>gemini-pro-orchestrator-neon</code></td><td>antigravity</td></tr>
-                    <tr><td><code>gemini-4-neon</code></td><td>google</td></tr>
-                    <tr><td><code>gemini-3.8-flash</code></td><td>google</td></tr>
-                    <tr><td><code>deepseek-v4.1-flash</code></td><td>opencode-go</td></tr>
-                    <tr><td><code>deepseek-v4.1-flash</code></td><td>openrouter</td></tr>
-                  </tbody>
-                </table>
+          <div class="infra-block">
+            <h3>Le harness</h3>
+            <p class="block-sub">La couche qui relie les agents aux modèles et aux outils.</p>
+            <div class="harness-grid">
+              <div class="harness-col is-now">
+                <h4>Aujourd'hui</h4>
+                <ul>
+                  <li><strong>OpenBot</strong><span>plateforme d'agents en production</span></li>
+                  <li><strong>hermes-agent</strong><span>harness d'orchestration</span></li>
+                </ul>
               </div>
-            </div>
-
-            <div class="infra-block">
-              <h3>Le harness</h3>
-              <p class="block-sub">La couche qui relie les agents aux modèles et aux outils.</p>
-              <div class="harness-grid">
-                <div class="harness-col is-now">
-                  <h4>Aujourd'hui</h4>
-                  <ul>
-                    <li><strong>hermes-agent</strong><span>harness principal</span></li>
-                    <li><strong>OpenBot</strong><span>utilisé en complément</span></li>
-                  </ul>
-                </div>
-                <div class="harness-col">
-                  <h4>Avant</h4>
-                  <ul>
-                    <li><strong>Timon</strong></li>
-                    <li><strong>T3Code</strong></li>
-                    <li><strong>Paseo</strong></li>
-                  </ul>
-                </div>
+              <div class="harness-col">
+                <h4>Avant</h4>
+                <ul>
+                  <li><strong>Timon</strong></li>
+                  <li><strong>T3Code</strong></li>
+                  <li><strong>Paseo</strong></li>
+                </ul>
               </div>
             </div>
           </div>
@@ -439,8 +413,9 @@
 
         <!-- PANNEAU OPS -->
         <div class="infra-panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops" hidden>
-          <div class="stats-grid stats-2">
-            <div class="stat"><span class="stat-value">2</span><span class="stat-label">serveurs dédiés</span></div>
+          <div class="stats-grid stats-3">
+            <div class="stat"><span class="stat-value">3</span><span class="stat-label">serveurs dédiés (Debian 13)</span></div>
+            <div class="stat"><span class="stat-value">&gt; 150</span><span class="stat-label">conteneurs Docker Compose</span></div>
             <div class="stat"><span class="stat-value">5</span><span class="stat-label">noms de domaine</span></div>
           </div>
 
@@ -450,22 +425,22 @@
               <div class="flow-node">
                 <span class="flow-kind">dns</span>
                 <strong>5 domaines</strong>
-                <span class="flow-sub">OVHcloud · Cloudflare</span>
+                <span class="flow-sub">OVHcloud · Cloudflare · DNS interne séparé</span>
               </div>
               <div class="flow-node is-accent">
                 <span class="flow-kind">entrée</span>
-                <strong>Traefik</strong>
-                <span class="flow-sub">reverse proxy · TLS Let's Encrypt</span>
+                <strong>Traefik &amp; CrowdSec</strong>
+                <span class="flow-sub">reverse proxy · TLS Let's Encrypt par DNS</span>
               </div>
               <div class="flow-node">
                 <span class="flow-kind">compute</span>
-                <strong>2 serveurs dédiés</strong>
-                <span class="flow-sub">maison · OVH, Debian</span>
+                <strong>3 serveurs dédiés</strong>
+                <span class="flow-sub">1 maison · 2 OVHcloud (Debian 13)</span>
               </div>
               <div class="flow-node">
                 <span class="flow-kind">run</span>
                 <strong>Docker Compose</strong>
-                <span class="flow-sub">services auto-hébergés</span>
+                <span class="flow-sub">&gt; 150 conteneurs versionnés dans Git</span>
               </div>
             </div>
           </div>
@@ -479,43 +454,62 @@
                   <span class="flow-kind">homelab</span>
                 </div>
                 <h4>Serveur maison</h4>
-                <p class="server-role">Homelab principal : forge logicielle, cloud perso, médias et agents IA.</p>
+                <p class="server-role">Labo, médias, cloud perso, supervision et projets personnels.</p>
                 <dl class="specs">
-                  <div><dt>CPU</dt><dd>Intel Core i5-12600K · 10c / 16t</dd></div>
+                  <div><dt>CPU</dt><dd>Intel Core i5-12600K</dd></div>
                   <div><dt>GPU</dt><dd>NVIDIA RTX 3050</dd></div>
                   <div><dt>RAM</dt><dd>32 Go</dd></div>
-                  <div><dt>Disques</dt><dd>NVMe 512 Go · 2 × SSD 1 To · HDD 4 To</dd></div>
-                  <div><dt>OS</dt><dd>Debian · KVM</dd></div>
+                  <div><dt>Disques</dt><dd>NVMe · SSD · HDD 4 To (médias)</dd></div>
+                  <div><dt>OS</dt><dd>Debian 13</dd></div>
                 </dl>
                 <ul class="tags">
-                  <li>GitLab</li><li>Nextcloud</li><li>Immich</li><li>Jellyfin</li><li>Plex</li><li>Kavita</li>
-                  <li>Outline</li><li>FreshRSS</li><li>RSSHub</li><li>Prometheus</li><li>Grafana</li>
-                  <li>Dependency-Track</li><li>Gotify</li><li>OpenBot</li><li>Portail perso</li><li>Jeux web maison</li>
+                  <li>Nextcloud</li><li>Immich</li><li>Jellyfin</li><li>Kavita</li><li>FreshRSS</li><li>Wiki.js</li>
+                  <li>Technitium DNS</li><li>Prometheus</li><li>Grafana</li><li>Dependency-Track</li>
+                  <li>Runner CI</li><li>Dashboard</li><li>Jeux web</li><li>Boussole</li>
                 </ul>
               </article>
 
               <article class="server-card">
                 <div class="server-head">
                   <span class="status-dot" aria-hidden="true"></span>
-                  <span class="flow-kind">datacenter · relié en WireGuard</span>
+                  <span class="flow-kind">datacenter · OVHcloud</span>
                 </div>
-                <h4>Serveur dédié OVH</h4>
-                <p class="server-role">Outils collaboratifs d'équipe et site vitrine.</p>
+                <h4>Premier serveur OVHcloud</h4>
+                <p class="server-role">Outils d'équipe, studio et site vitrine.</p>
                 <dl class="specs">
-                  <div><dt>CPU</dt><dd>Intel Xeon D-1521 · 4c / 8t</dd></div>
+                  <div><dt>CPU</dt><dd>Intel Xeon D-1521</dd></div>
                   <div><dt>RAM</dt><dd>32 Go</dd></div>
-                  <div><dt>Disques</dt><dd>2 × SSD 480 Go · RAID 1</dd></div>
-                  <div><dt>OS</dt><dd>Debian</dd></div>
+                  <div><dt>Disques</dt><dd>2 × SSD 480 Go</dd></div>
+                  <div><dt>OS</dt><dd>Debian 13</dd></div>
                 </dl>
                 <ul class="tags">
-                  <li>Plane</li><li>Twenty</li><li>Mattermost</li><li>Nextcloud</li><li>SonarQube</li>
-                  <li>Linkwarden</li><li>authentik</li><li>GitLab Runner</li><li>Prometheus</li>
-                  <li>Outils PDF</li><li>Site vitrine</li>
+                  <li>Plane</li><li>Twenty</li><li>Mattermost</li><li>Linkwarden</li><li>authentik</li>
+                  <li>Weblate</li><li>Nextcloud</li><li>Umami</li><li>SonarQube</li><li>Kalende</li>
+                  <li>Outils PDF</li><li>Site vitrine</li><li>Runner CI</li><li>Prometheus</li>
+                </ul>
+              </article>
+
+              <article class="server-card">
+                <div class="server-head">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="flow-kind">datacenter · OVHcloud</span>
+                </div>
+                <h4>Second serveur OVHcloud</h4>
+                <p class="server-role">Forge logicielle auto-hébergée et plateforme d'agents.</p>
+                <dl class="specs">
+                  <div><dt>CPU</dt><dd>Intel Xeon E3-1270 v6</dd></div>
+                  <div><dt>RAM</dt><dd>32 Go</dd></div>
+                  <div><dt>Disques</dt><dd>2 × NVMe 480 Go</dd></div>
+                  <div><dt>OS</dt><dd>Debian 13</dd></div>
+                </dl>
+                <ul class="tags">
+                  <li>GitLab</li><li>Registre &amp; Pages</li><li>Runner CI</li><li>OpenBot</li>
+                  <li>SonarQube</li><li>Umami</li><li>Uptime Kuma</li><li>Prometheus</li>
                 </ul>
               </article>
             </div>
             <p class="infra-note">
-              Les agents OpenBot tournent sur le serveur maison.
+              Les agents OpenBot tournent sur le second serveur OVHcloud, sauvegardé et isolé du serveur maison.
               <button type="button" class="link-inline" data-goto="ia">Voir l'onglet IA →</button>
             </p>
           </div>
@@ -540,22 +534,30 @@
           <div class="infra-block">
             <h3>Réseau, sécurité &amp; exploitation</h3>
             <div class="tiles-grid">
-              <div class="tile"><strong>Reverse proxy</strong><p>Traefik sur les deux serveurs.</p></div>
+              <div class="tile"><strong>Reverse proxy</strong><p>Traefik sur les trois serveurs.</p></div>
               <div class="tile"><strong>Certificats</strong><p>Let's Encrypt, validation par DNS.</p></div>
-              <div class="tile"><strong>DNS</strong><p>OVHcloud et Cloudflare.</p></div>
-              <div class="tile"><strong>VPN</strong><p>WireGuard entre les serveurs, dédié à la supervision.</p></div>
-              <div class="tile"><strong>SSO</strong><p>authentik (OVH) et Tinyauth (maison).</p></div>
-              <div class="tile"><strong>CrowdSec</strong><p>Détection des comportements malveillants.</p></div>
-              <div class="tile"><strong>CI/CD</strong><p>GitLab CI auto-hébergé, runners sur les deux serveurs.</p></div>
-              <div class="tile"><strong>Mises à jour</strong><p>Images tenues à jour par Watchtower.</p></div>
-              <div class="tile"><strong>Supervision</strong><p>Prometheus, Grafana et sondes de disponibilité.</p></div>
-              <div class="tile"><strong>Dashboards as code</strong><p>Tableaux de bord Grafana versionnés dans Git.</p></div>
-              <div class="tile"><strong>Sauvegardes</strong><p>Côté maison : Backrest (restic) et Databasus, en local et sur S3.</p></div>
+              <div class="tile"><strong>DNS</strong><p>OVHcloud et Cloudflare, DNS interne séparé (Technitium).</p></div>
+              <div class="tile"><strong>VPN</strong><p>WireGuard entre serveurs pour la supervision et l'administration.</p></div>
+              <div class="tile"><strong>SSO</strong><p>authentik et Tinyauth.</p></div>
+              <div class="tile"><strong>CrowdSec</strong><p>Détection des comportements malveillants sur les trois serveurs.</p></div>
+              <div class="tile"><strong>CI/CD</strong><p>GitLab CI auto-hébergé, runners sur les trois serveurs, SBOM vers Dependency-Track, images publiées dans le registre interne.</p></div>
+              <div class="tile"><strong>Mises à jour</strong><p>Watchtower sur la maison et le premier OVHcloud, versions épinglées pour les services sensibles.</p></div>
+              <div class="tile"><strong>Supervision</strong><p>Prometheus sur chaque serveur, Grafana avec tableaux de bord dans Git, sondes de disponibilité et de certificats, alertes vers la messagerie.</p></div>
+              <div class="tile"><strong>Sauvegardes</strong><p>Backrest (restic) et Databasus, en local et sur S3 européen ; job dédié pour GitLab et OpenBot ; restauration GitLab complète testée le 1er décembre (55 projets, 42 utilisateurs, intégrité vérifiée).</p></div>
               <div class="tile"><strong>Pages statiques</strong><p>Publiées via GitLab Pages auto-hébergé.</p></div>
             </div>
           </div>
 
-          <p class="notice-missing">Inventaire repris tel quel depuis l'existant — compléments infra (ex. 3e serveur / services récents) en attente des faits vérifiés par Sasha.</p>
+          <div class="infra-block">
+            <h3>Choix structurants</h3>
+            <ul class="principles-list">
+              <li>Tout en Docker Compose, versionné dans Git.</li>
+              <li>DNS interne séparé du DNS public.</li>
+              <li>Agents hébergés sur un serveur dédié, sauvegardé, hors du serveur maison.</li>
+              <li>Mémoire limitée par conteneur.</li>
+              <li>Restauration testée plutôt que sauvegarde supposée.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -567,7 +569,7 @@
       <div class="wrap contact-inner">
         <div>
           <h2>Contact</h2>
-          <p class="section-lead">Disponible pour échanger sur une mission DevOps, API Gateway ou Kubernetes / OpenShift.</p>
+          <p class="section-lead">Envie d'en discuter ?</p>
         </div>
         <div class="contact-actions">
           <a href="https://www.linkedin.com/in/r-chvrt/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">

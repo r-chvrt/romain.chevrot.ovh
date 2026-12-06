@@ -109,9 +109,16 @@
   for (const tab of tabs) {
     tab.addEventListener("click", () => showInfraPanel(tab.dataset.panel));
     tab.addEventListener("keydown", (evt) => {
-      if (evt.key !== "ArrowLeft" && evt.key !== "ArrowRight") return;
-      evt.preventDefault();
-      showInfraPanel(activePanel === "ia" ? "ops" : "ia", { focus: true });
+      if (evt.key === "Home") {
+        evt.preventDefault();
+        showInfraPanel("ia", { focus: true });
+      } else if (evt.key === "End") {
+        evt.preventDefault();
+        showInfraPanel("ops", { focus: true });
+      } else if (evt.key === "ArrowLeft" || evt.key === "ArrowRight") {
+        evt.preventDefault();
+        showInfraPanel(activePanel === "ia" ? "ops" : "ia", { focus: true });
+      }
     });
   }
 
