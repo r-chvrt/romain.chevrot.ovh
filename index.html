@@ -5,24 +5,23 @@
   <title>Romain Chevrot – DevOps Consultant</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Romain Chevrot – Consultant intégrateur DevOps spécialisé Kubernetes, OpenShift et API Gateway.">
+  <meta name="description" content="Romain Chevrot – Consultant intégrateur DevOps spécialisé Kubernetes, OpenShift et API Gateway : portfolio de missions et infra auto-hébergée.">
   <meta name="author" content="Romain Chevrot">
 
   <meta property="og:title" content="Romain Chevrot – DevOps Consultant">
   <meta property="og:description" content="Consultant intégrateur DevOps spécialisé Kubernetes, OpenShift et API Gateway.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://romain.chevrot.ovh">
-  <meta property="og:image" content="https://romain.chevrot.ovh/preview.png">
 
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Romain Chevrot – DevOps Consultant">
   <meta name="twitter:description" content="Kubernetes • OpenShift • API Gateway">
-  <meta name="twitter:image" content="https://romain.chevrot.ovh/preview.png">
 
   <meta name="theme-color" content="#000000">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
   <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
@@ -33,12 +32,20 @@
   </svg>">
 
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/island.js" defer></script>
 </head>
 
-<body>
-  <div class="container">
+<body class="page onepage">
+  <nav class="island" aria-label="Navigation principale">
+    <span class="island-pill" aria-hidden="true"></span>
+      <a href="#accueil" aria-current="true" aria-label="Accueil" title="Accueil"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="18" height="18" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 45 L50 20 L80 45"/><rect x="30" y="45" width="40" height="35" rx="4"/></svg></a>
+      <a href="#portfolio"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span class="island-label">Portfolio</span></a>
+      <a href="#infra"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span class="island-label">Infra</span></a>
+  </nav>
+  <header class="intro" id="accueil">
+    <div class="container">
 
-    <h1>Romain Chevrot</h1>
+    <h1 class="intro-name">Romain Chevrot</h1>
     <p class="subtitle">Consultant intégrateur DevOps</p>
 
     <ul class="topics">
@@ -48,20 +55,659 @@
     </ul>
 
     <div class="actions">
-      <a href="portfolio.html" class="button">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-        Portfolio
-      </a>
-      <a href="infra.html" class="button ghost">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-        Infra
-      </a>
-      <a href="https://www.linkedin.com/in/r-chvrt/" class="button ghost" target="_blank" rel="noopener">
+      <a href="https://www.linkedin.com/in/r-chvrt/" class="button ghost" target="_blank" rel="noopener noreferrer">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452H17.21v-5.569c0-1.328-.025-3.037-1.85-3.037-1.85 0-2.132 1.445-2.132 2.939v5.667H9.001V9h3.104v1.561h.044c.432-.818 1.487-1.68 3.06-1.68 3.272 0 3.876 2.155 3.876 4.956v6.615zM5.337 7.433a1.8 1.8 0 110-3.6 1.8 1.8 0 010 3.6zM6.876 20.452H3.798V9h3.078v11.452z"/></svg>
         LinkedIn
       </a>
     </div>
 
-  </div>
+    </div>
+    <a href="#portfolio" class="scroll-cue" aria-label="Découvrir le portfolio">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </header>
+
+  <main>
+  <section class="portfolio onepage-section" id="portfolio" aria-labelledby="portfolio-title">
+
+    <section class="hero">
+      <p class="eyebrow">// portfolio</p>
+      <h2 class="hero-title" id="portfolio-title">Portfolio</h2>
+      <p class="subtitle">
+        Expertise, parcours et projets menés en mission : API Gateway, sécurité des secrets et plateformes Kubernetes / OpenShift.
+      </p>
+    </section>
+
+    <section class="section-title">
+      <p class="eyebrow">01 · expertise</p>
+      <h2>Expertise</h2>
+    </section>
+
+    <section class="skills">
+      <article class="skill">
+        <h3>API Gateway &amp; sécurité</h3>
+        <p>Évaluation, intégration et durcissement de passerelles d'API avec gestion centralisée des secrets et certificats.</p>
+        <ul class="stack">
+          <li>Apache APISIX</li><li>Kong</li><li>HashiCorp Vault</li><li>PKI / TLS</li><li>OIDC / JWT</li>
+        </ul>
+      </article>
+      <article class="skill">
+        <h3>Kubernetes &amp; OpenShift</h3>
+        <p>Déploiement déclaratif, gestion par opérateurs et migration de plateformes de production.</p>
+        <ul class="stack">
+          <li>Kubernetes</li><li>OpenShift 4</li><li>OpenShift 3.11</li><li>Helm</li><li>CRDs</li><li>MTC</li>
+        </ul>
+      </article>
+      <article class="skill">
+        <h3>CI/CD &amp; exploitation</h3>
+        <p>Automatisation de la documentation, pipelines reproductibles, supervision et auto-hébergement résilient.</p>
+        <ul class="stack">
+          <li>GitLab CI / Pages</li><li>Python</li><li>jq / yq</li><li>Prometheus</li><li>Grafana</li><li>Traefik</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section-title">
+      <p class="eyebrow">02 · parcours</p>
+      <h2>Parcours</h2>
+    </section>
+
+    <article class="parcours">
+      <h3>Consultant intégrateur DevOps</h3>
+      <p class="parcours-scope">API Gateway · Kubernetes · OpenShift · Sécurité des secrets · CI/CD</p>
+      <ul>
+        <li>Évaluation et mise en œuvre d'API Gateways cloud-native (Apache APISIX, Kong) et outillage de documentation automatisée (Kong Portal).</li>
+        <li>Centralisation des secrets et rotation des certificats TLS via HashiCorp Vault (moteurs KV et PKI).</li>
+        <li>Migration de plateformes de production OpenShift 3.11 vers OpenShift 4 (inventaire, clusters, vagues MTC, adaptation CI/CD et supervision).</li>
+      </ul>
+    </article>
+
+    <section class="section-title">
+      <p class="eyebrow">03 · réalisations</p>
+      <h2>Quelques réalisations</h2>
+    </section>
+
+    <div class="filters" aria-label="Filtrer les réalisations">
+      <button type="button" class="filter active" data-filter="all">Tous</button>
+      <button type="button" class="filter" data-filter="api-gateway">API Gateway</button>
+      <button type="button" class="filter" data-filter="securite">Sécurité</button>
+      <button type="button" class="filter" data-filter="cicd">CI/CD</button>
+      <button type="button" class="filter" data-filter="openshift">OpenShift</button>
+    </div>
+
+    <section class="projects">
+
+      <!-- ===== PoC APISIX ===== -->
+      <article class="project" data-tags="api-gateway">
+        <div class="project-head">
+          <span class="project-kind">PoC</span>
+          <span class="project-domain">API Gateway</span>
+        </div>
+        <h2>PoC Apache APISIX</h2>
+        <p class="project-lead">Évaluation d'APISIX comme API Gateway cloud-native.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Trouver une gateway performante, pilotable en GitOps et native Kubernetes.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Déploiement sur Kubernetes (Helm, etcd) avec l'Ingress Controller</li>
+              <li>Routes déclarées en CRDs</li>
+              <li>Tests des plugins : auth (JWT, OIDC), rate limiting, observabilité</li>
+              <li>Benchmark et comparatif avec l'existant</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Grille de décision et environnement de démo reproductible.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>APISIX</li><li>Kubernetes</li><li>Helm</li><li>etcd</li><li>OIDC</li><li>Prometheus</li>
+        </ul>
+      </article>
+
+      <!-- ===== PoC Vault / Kong ===== -->
+      <article class="project" data-tags="api-gateway securite">
+        <div class="project-head">
+          <span class="project-kind">PoC</span>
+          <span class="project-domain">API Gateway · Sécurité</span>
+        </div>
+        <h2>PoC HashiCorp Vault × Kong</h2>
+        <p class="project-lead">Centralisation des secrets de Kong dans HashiCorp Vault.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Des secrets stockés en clair dans la configuration de la gateway.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Déploiement de Vault et des moteurs KV et PKI</li>
+              <li>Références <code>{vault://…}</code> dans la configuration Kong</li>
+              <li>Rotation des credentials et des certificats TLS</li>
+              <li>Policies au moindre privilège et audit des accès</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Plus aucun secret en clair, accès tracés.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>Kong</li><li>HashiCorp Vault</li><li>PKI / TLS</li><li>Kubernetes</li>
+        </ul>
+      </article>
+
+      <!-- ===== Kong Portal (résumé de conf) ===== -->
+      <article class="project" data-tags="api-gateway cicd">
+        <div class="project-head">
+          <span class="project-kind">Outil</span>
+          <span class="project-domain">API Gateway · CI/CD</span>
+        </div>
+        <h2>Kong Portal</h2>
+        <p class="project-lead">Un résumé lisible de la configuration Kong, publié sur GitLab Pages.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Rendre la configuration de la gateway consultable sans accès à Kong.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Extraction de la configuration Kong avec <code>jq</code> / <code>yq</code></li>
+              <li>Rendu en pages HTML par un script Python</li>
+              <li>Génération et publication automatiques via GitLab CI</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Une documentation de la gateway à jour, sans effort manuel.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>Kong</li><li>jq</li><li>yq</li><li>Python</li><li>GitLab CI</li><li>GitLab Pages</li>
+        </ul>
+      </article>
+
+      <!-- ===== Migration OpenShift 3 -> 4 ===== -->
+      <article class="project" data-tags="openshift">
+        <div class="project-head">
+          <span class="project-kind">Migration</span>
+          <span class="project-domain">OpenShift</span>
+        </div>
+        <h2>Migration OpenShift 3 → 4</h2>
+        <p class="project-lead">Migration d'une plateforme de production OpenShift 3.11 vers OpenShift 4.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Fin de support de la v3, aucune mise à jour « in place » possible.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Inventaire des applications et des objets non portables</li>
+              <li>Installation des clusters OpenShift 4</li>
+              <li>Migration des workloads par vagues (MTC)</li>
+              <li>Adaptation CI/CD, routes et supervision</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Workloads migrés, clusters v3 décommissionnés.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>OpenShift 4</li><li>OpenShift 3.11</li><li>MTC</li><li>Operators</li><li>CI/CD</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <section class="cta">
+      <p>Envie d'en discuter ?</p>
+      <a href="https://www.linkedin.com/in/r-chvrt/" class="button" target="_blank" rel="noopener noreferrer">Me contacter sur LinkedIn</a>
+    </section>
+
+  </section>
+
+  <section class="portfolio onepage-section" id="infra" aria-labelledby="infra-title">
+
+    <section class="hero">
+      <p class="eyebrow">// infra</p>
+      <h2 class="hero-title" id="infra-title">Mon infra</h2>
+      <p class="subtitle">
+        Côté IA, une équipe d'agents branchée sur plusieurs modèles. Côté OPS, les serveurs, domaines et services auto-hébergés qui font tourner le reste.
+      </p>
+    </section>
+
+    <div class="tabs-wrap">
+      <div class="tabs" role="tablist" aria-label="Parties de l'infra" data-active="ia">
+        <button type="button" class="tab" role="tab" id="tab-ia" aria-controls="panel-ia" aria-selected="true" data-panel="ia">IA</button>
+        <button type="button" class="tab" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" data-panel="ops" tabindex="-1">OPS</button>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panels-track" data-active="ia">
+
+        <!-- ===================== PANNEAU IA ===================== -->
+        <section class="panel" id="panel-ia" role="tabpanel" aria-labelledby="tab-ia">
+
+          <div class="stats reveal">
+            <div class="stat"><span class="stat-value" data-count="34">34</span><span class="stat-label">agents enregistrés</span></div>
+            <div class="stat"><span class="stat-value" data-count="31">31</span><span class="stat-label">équipiers</span></div>
+            <div class="stat"><span class="stat-value" data-count="3">3</span><span class="stat-label">agents techniques</span></div>
+            <div class="stat"><span class="stat-value" data-count="8">8</span><span class="stat-label">rôles</span></div>
+          </div>
+
+          <section class="block reveal">
+            <div class="block-title">
+              <p class="eyebrow">01 · architecture</p>
+              <h2>Vue d'ensemble</h2>
+            </div>
+            <div class="flow">
+              <div class="flow-node">
+                <span class="flow-kicker">modèles</span>
+                <strong>Multi-modèles</strong>
+                <span class="flow-sub">fournisseurs branchés selon les tâches</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true"></div>
+              <div class="flow-node accent">
+                <span class="flow-kicker">plateforme</span>
+                <strong>OpenBot &amp; hermes-agent</strong>
+                <span class="flow-sub">orchestration &amp; outils</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true"></div>
+              <div class="flow-node">
+                <span class="flow-kicker">agents</span>
+                <strong>34 agents</strong>
+                <span class="flow-sub">31 équipiers · 3 techniques</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true"></div>
+              <div class="flow-node">
+                <span class="flow-kicker">sortie</span>
+                <strong>Projets</strong>
+                <span class="flow-sub">code, design, docs, infra</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="block reveal">
+            <div class="block-title">
+              <p class="eyebrow">02 · organisation</p>
+              <h2>Les agents</h2>
+              <p class="block-sub">Des équipes organisées par projet, appuyées par 3 agents techniques.</p>
+            </div>
+            <div class="org">
+              <div class="org-root">
+                <span class="role-icon">◎</span>
+                <div>
+                  <strong>Agents techniques (3)</strong>
+                  <p>Orchestration des canaux Telegram et Discord, création et onboarding des nouveaux agents.</p>
+                </div>
+              </div>
+              <div class="org-link" aria-hidden="true"></div>
+              <div class="roles">
+                <div class="role"><span class="role-icon">⇄</span><strong>Orchestrateurs</strong><p>Découpent le travail et coordonnent les équipes.</p></div>
+                <div class="role"><span class="role-icon">☰</span><strong>PO</strong><p>Cadrent le besoin et priorisent.</p></div>
+                <div class="role"><span class="role-icon">▦</span><strong>Architectes</strong><p>Conçoivent et valident les choix techniques.</p></div>
+                <div class="role"><span class="role-icon">{}</span><strong>Devs backend</strong><p>APIs, services et données.</p></div>
+                <div class="role"><span class="role-icon">&lt;/&gt;</span><strong>Devs frontend</strong><p>Interfaces web.</p></div>
+                <div class="role"><span class="role-icon">◇</span><strong>Designers</strong><p>UI / UX et maquettes.</p></div>
+                <div class="role"><span class="role-icon">✓</span><strong>Reviewers</strong><p>Relecture et qualité.</p></div>
+                <div class="role"><span class="role-icon">↗</span><strong>Commerciaux</strong><p>Prospection et propositions.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="block reveal">
+            <div class="block-title">
+              <p class="eyebrow">03 · harness</p>
+              <h2>Le harness</h2>
+              <p class="block-sub">La couche qui relie les agents aux modèles et aux outils.</p>
+            </div>
+            <div class="timeline">
+              <div class="timeline-col now">
+                <h3>Aujourd'hui</h3>
+                <ul>
+                  <li><strong>OpenBot</strong><span>plateforme d'agents en production</span></li>
+                  <li><strong>hermes-agent</strong><span>harness d'orchestration</span></li>
+                </ul>
+              </div>
+              <div class="timeline-col">
+                <h3>Avant</h3>
+                <ul>
+                  <li><strong>Timon</strong></li>
+                  <li><strong>T3Code</strong></li>
+                  <li><strong>Paseo</strong></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+        </section>
+
+        <!-- ===================== PANNEAU OPS ===================== -->
+        <section class="panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops" inert>
+
+          <div class="stats stats-3 reveal">
+            <div class="stat"><span class="stat-value" data-count="3">3</span><span class="stat-label">serveurs dédiés (Debian 13)</span></div>
+            <div class="stat"><span class="stat-value">&gt; 150</span><span class="stat-label">conteneurs Docker Compose</span></div>
+            <div class="stat"><span class="stat-value" data-count="5">5</span><span class="stat-label">noms de domaine</span></div>
+          </div>
+
+          <section class="block reveal">
+            <div class="block-title">
+              <p class="eyebrow">01 · topologie</p>
+              <h2>Vue d'ensemble</h2>
+            </div>
+            <div class="flow">
+              <div class="flow-node">
+                <span class="flow-kicker">dns</span>
+                <strong>5 domaines</strong>
+                <span class="flow-sub">OVHcloud · Cloudflare · DNS interne séparé</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true"></div>
+              <div class="flow-node accent">
+                <span class="flow-kicker">entrée</span>
+                <strong>Traefik &amp; CrowdSec</strong>
+                <span class="flow-sub">reverse proxy · TLS Let's Encrypt par DNS</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true"></div>
+              <div class="flow-node">
+                <span class="flow-kicker">compute</span>
+                <strong>3 serveurs dédiés</strong>
+                <span class="flow-sub">1 maison · 2 OVHcloud</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true"></div>
+              <div class="flow-node">
+                <span class="flow-kicker">run</span>
+                <strong>Docker Compose</strong>
+                <span class="flow-sub">&gt; 150 conteneurs versionnés dans Git</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="block reveal">
+            <div class="block-title">
+              <p class="eyebrow">02 · serveurs</p>
+              <h2>Les serveurs</h2>
+            </div>
+
+            <div class="servers servers-3">
+              <article class="server">
+                <div class="server-head">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="flow-kicker">homelab</span>
+                </div>
+                <h3>Serveur maison</h3>
+                <p class="server-role">Labo, médias, cloud perso, supervision et projets personnels.</p>
+                <dl class="specs">
+                  <div><dt>cpu</dt><dd>Intel Core i5-12600K</dd></div>
+                  <div><dt>gpu</dt><dd>NVIDIA RTX 3050</dd></div>
+                  <div><dt>ram</dt><dd>32 Go</dd></div>
+                  <div><dt>disques</dt><dd>NVMe · SSD · HDD 4&nbsp;To</dd></div>
+                  <div><dt>os</dt><dd>Debian 13</dd></div>
+                </dl>
+                <ul class="stack">
+                  <li>Nextcloud</li><li>Immich</li><li>Jellyfin</li><li>Kavita</li><li>FreshRSS</li><li>Wiki.js</li>
+                  <li>Technitium DNS</li><li>Prometheus</li><li>Grafana</li><li>Dependency-Track</li>
+                  <li>Runner CI</li><li>Dashboard</li><li>Jeux web</li><li>Boussole</li>
+                </ul>
+              </article>
+
+              <article class="server">
+                <div class="server-head">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="flow-kicker">datacenter · OVHcloud</span>
+                </div>
+                <h3>Premier serveur OVHcloud</h3>
+                <p class="server-role">Outils d'équipe, studio et site vitrine.</p>
+                <dl class="specs">
+                  <div><dt>cpu</dt><dd>Intel Xeon D-1521</dd></div>
+                  <div><dt>ram</dt><dd>32 Go</dd></div>
+                  <div><dt>disques</dt><dd>2 × SSD 480 Go</dd></div>
+                  <div><dt>os</dt><dd>Debian 13</dd></div>
+                </dl>
+                <ul class="stack">
+                  <li>Plane</li><li>Twenty</li><li>Mattermost</li><li>Linkwarden</li><li>authentik</li>
+                  <li>Weblate</li><li>Nextcloud</li><li>Umami</li><li>SonarQube</li><li>Kalende</li>
+                  <li>Outils PDF</li><li>Site vitrine</li><li>Runner CI</li><li>Prometheus</li>
+                </ul>
+              </article>
+
+              <article class="server">
+                <div class="server-head">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="flow-kicker">datacenter · OVHcloud</span>
+                </div>
+                <h3>Second serveur OVHcloud</h3>
+                <p class="server-role">Forge logicielle auto-hébergée et plateforme d'agents.</p>
+                <dl class="specs">
+                  <div><dt>cpu</dt><dd>Intel Xeon E3-1270 v6</dd></div>
+                  <div><dt>ram</dt><dd>32 Go</dd></div>
+                  <div><dt>disques</dt><dd>2 × NVMe 480 Go</dd></div>
+                  <div><dt>os</dt><dd>Debian 13</dd></div>
+                </dl>
+                <ul class="stack">
+                  <li>GitLab</li><li>Registre &amp; Pages</li><li>Runner CI</li><li>OpenBot</li>
+                  <li>SonarQube</li><li>Umami</li><li>Uptime Kuma</li><li>Prometheus</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="mesh" aria-label="Liaison VPN WireGuard entre les trois serveurs">
+              <span class="wire" aria-hidden="true"></span>
+              <span class="wire-label">WireGuard · supervision &amp; administration</span>
+              <span class="wire" aria-hidden="true"></span>
+            </div>
+
+            <p class="note">
+              Les agents OpenBot tournent sur le second serveur OVHcloud, sauvegardé et isolé du serveur maison.
+              <button type="button" class="link-btn" data-goto="ia">Voir l'onglet IA →</button>
+            </p>
+          </section>
+
+          <section class="block reveal">
+            <div class="block-title">
+              <p class="eyebrow">03 · domaines</p>
+              <h2>Les domaines</h2>
+            </div>
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="terminal-title">domaines</span>
+              </div>
+              <table class="terminal-table">
+                <thead>
+                  <tr><th>domaine</th><th>usage</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>chevrot.ovh</td><td>Site perso &amp; portfolio · GitHub Pages</td></tr>
+                  <tr><td>romain-c.fr</td><td>Redirection vers le site perso</td></tr>
+                  <tr><td>wace.studio</td><td>Site vitrine et outils du studio</td></tr>
+                  <tr class="muted"><td>+ 2 domaines</td><td>internes, non listés</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="block reveal">
+            <div class="block-title">
+              <p class="eyebrow">04 · plateforme</p>
+              <h2>Réseau, sécurité &amp; exploitation</h2>
+            </div>
+
+            <div class="tiles-group">
+              <h3>réseau &amp; sécurité</h3>
+              <div class="tiles">
+                <div class="role"><span class="role-icon">rp</span><strong>Reverse proxy</strong><p>Traefik sur les trois serveurs.</p></div>
+                <div class="role"><span class="role-icon">tls</span><strong>Certificats</strong><p>Let's Encrypt, validation par DNS.</p></div>
+                <div class="role"><span class="role-icon">dns</span><strong>DNS</strong><p>OVHcloud et Cloudflare, DNS interne séparé (Technitium).</p></div>
+                <div class="role"><span class="role-icon">vpn</span><strong>VPN</strong><p>WireGuard entre serveurs pour la supervision et l'administration.</p></div>
+                <div class="role"><span class="role-icon">sso</span><strong>SSO</strong><p>authentik et Tinyauth.</p></div>
+                <div class="role"><span class="role-icon">ids</span><strong>CrowdSec</strong><p>Détection des comportements malveillants sur les trois serveurs.</p></div>
+              </div>
+            </div>
+
+            <div class="tiles-group">
+              <h3>exploitation</h3>
+              <div class="tiles">
+                <div class="role"><span class="role-icon">ci</span><strong>CI/CD</strong><p>GitLab CI auto-hébergé, runners sur les trois serveurs, SBOM vers Dependency-Track, images dans le registre interne.</p></div>
+                <div class="role"><span class="role-icon">upd</span><strong>Mises à jour</strong><p>Watchtower sur la maison et le premier OVHcloud, versions épinglées pour les services sensibles.</p></div>
+                <div class="role"><span class="role-icon">mon</span><strong>Supervision</strong><p>Prometheus sur chaque serveur, Grafana, sondes de disponibilité et de certificats, alertes vers la messagerie.</p></div>
+                <div class="role"><span class="role-icon">bak</span><strong>Sauvegardes</strong><p>Backrest (restic) et Databasus, en local et sur S3 européen ; restauration GitLab complète testée le 1er décembre.</p></div>
+                <div class="role"><span class="role-icon">www</span><strong>Pages statiques</strong><p>Publiées via GitLab Pages auto-hébergé.</p></div>
+                <div class="role"><span class="role-icon">git</span><strong>Dashboards as code</strong><p>Tableaux de bord Grafana versionnés dans Git.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="block reveal">
+            <div class="block-title">
+              <p class="eyebrow">05 · principes</p>
+              <h2>Choix structurants</h2>
+            </div>
+            <div class="principles-box">
+              <ul class="principles">
+                <li>Tout en Docker Compose, versionné dans Git.</li>
+                <li>DNS interne séparé du DNS public.</li>
+                <li>Agents hébergés sur un serveur dédié, sauvegardé, hors du serveur maison.</li>
+                <li>Mémoire limitée par conteneur.</li>
+                <li>Restauration testée plutôt que sauvegarde supposée.</li>
+              </ul>
+            </div>
+          </section>
+
+        </section>
+
+      </div>
+    </div>
+
+  </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Romain Chevrot</span>
+    <a href="#accueil">↑ Haut de page</a>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Filtrage des projets
+    const filters = document.querySelectorAll('.filter');
+    const projects = document.querySelectorAll('.project');
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        projects.forEach(p => {
+          const match = f === 'all' || p.dataset.tags.split(' ').includes(f);
+          p.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Apparition au scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    projects.forEach(p => io.observe(p));
+
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---------- Compteurs animés ----------
+    function countUp(el) {
+      const target = Number(el.dataset.count);
+      if (reduceMotion || target <= 2) { el.textContent = target; return; }
+      const start = performance.now(), duration = 900;
+      const step = now => {
+        const t = Math.min((now - start) / duration, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    // ---------- Apparition au scroll ----------
+    const ioInfra = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
+        ioInfra.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => ioInfra.observe(el));
+
+    // ---------- Onglets IA / OPS (panneaux horizontaux) ----------
+    const tabsEl = document.querySelector('.tabs');
+    const tabsWrap = document.querySelector('.tabs-wrap');
+    const tabs = document.querySelectorAll('.tab');
+    const track = document.querySelector('.panels-track');
+    const panelsEl = document.querySelector('.panels');
+    const panels = { ia: document.getElementById('panel-ia'), ops: document.getElementById('panel-ops') };
+    let active = 'ia';
+
+    function fitHeight() {
+      panelsEl.style.height = panels[active].offsetHeight + 'px';
+    }
+
+    function show(name, { scroll = true, focus = false, hash = true } = {}) {
+      if (!panels[name]) return;
+      active = name;
+      tabsEl.dataset.active = name;
+      track.dataset.active = name;
+      tabs.forEach(t => {
+        const on = t.dataset.panel === name;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      Object.entries(panels).forEach(([k, p]) => p.inert = k !== name);
+      fitHeight();
+      if (hash) history.replaceState(null, '', '#' + name);
+
+      // Si on a scrollé plus bas que les onglets, on remonte au début du panneau
+      if (scroll) {
+        const top = tabsWrap.getBoundingClientRect().top + window.scrollY - 70;
+        if (window.scrollY > top) window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.panel)));
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => show(b.dataset.goto)));
+
+    // Navigation clavier entre onglets (flèches gauche / droite)
+    tabsEl.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      show(active === 'ia' ? 'ops' : 'ia', { focus: true });
+    });
+
+    new ResizeObserver(fitHeight).observe(panels.ia);
+    new ResizeObserver(fitHeight).observe(panels.ops);
+
+    // #ops (et l'ancien #global) ouvrent directement le panneau OPS
+    const initialHash = location.hash.toLowerCase();
+    show(['#ops', '#global'].includes(initialHash) ? 'ops' : 'ia', { scroll: false, hash: false });
+    // Anciens liens infra.html#ops / #ia / #global : on descend jusqu'à la section Infra
+    if (['#ops', '#ia', '#global'].includes(initialHash)) document.getElementById('infra').scrollIntoView();
+  </script>
 </body>
 </html>
