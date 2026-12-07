@@ -69,12 +69,13 @@
 
   <main>
   <section class="portfolio onepage-section" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="section-inner">
 
     <section class="hero">
       <p class="eyebrow">// portfolio</p>
       <h2 class="hero-title" id="portfolio-title">Portfolio</h2>
       <p class="subtitle">
-        Expertise, parcours et projets menés en mission : API Gateway, sécurité des secrets et plateformes Kubernetes / OpenShift.
+        Expertise, parcours, missions et projets personnels : API Gateway, sécurité des secrets, Kubernetes / OpenShift et outils maison.
       </p>
     </section>
 
@@ -127,15 +128,166 @@
       <h2>Quelques réalisations</h2>
     </section>
 
-    <div class="filters" aria-label="Filtrer les réalisations">
-      <button type="button" class="filter active" data-filter="all">Tous</button>
-      <button type="button" class="filter" data-filter="api-gateway">API Gateway</button>
-      <button type="button" class="filter" data-filter="securite">Sécurité</button>
-      <button type="button" class="filter" data-filter="cicd">CI/CD</button>
-      <button type="button" class="filter" data-filter="openshift">OpenShift</button>
+    <div class="projects-toolbar">
+      <div class="filters" aria-label="Filtrer les réalisations">
+        <button type="button" class="filter active" data-filter="all">Tous</button>
+        <button type="button" class="filter" data-filter="perso">Projets</button>
+        <button type="button" class="filter" data-filter="api-gateway">API Gateway</button>
+        <button type="button" class="filter" data-filter="securite">Sécurité</button>
+        <button type="button" class="filter" data-filter="cicd">CI/CD</button>
+        <button type="button" class="filter" data-filter="openshift">OpenShift</button>
+      </div>
+      <div class="projects-controls" aria-label="Navigation horizontale des projets">
+        <span class="projects-counter" id="projects-counter" aria-live="polite">1 / 8</span>
+        <button type="button" class="carousel-btn" id="projects-prev" aria-label="Projet précédent">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="carousel-btn" id="projects-next" aria-label="Projet suivant">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
     </div>
 
-    <section class="projects">
+    </div>
+
+    <section class="projects" id="projects-track" tabindex="0" aria-label="Liste des projets à défilement horizontal">
+
+      <!-- ===== Pharos ===== -->
+      <article class="project" data-tags="perso">
+        <div class="project-head">
+          <span class="project-kind">Projet</span>
+          <span class="project-domain">Supervision · Windows</span>
+          <a class="project-link" href="https://github.com/r-chvrt/pharos" target="_blank" rel="noopener noreferrer">github.com/r-chvrt/pharos ↗</a>
+        </div>
+        <h2>Pharos</h2>
+        <p class="project-lead">Application Windows native dans la zone de notification pour surveiller des serveurs Linux via Prometheus et ouvrir une console SSH/SFTP.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Garder un œil permanent sur l'état des serveurs (CPU, RAM, disques, réseau) sans laisser un navigateur ouvert.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Icône tray colorée, flyout léger avec courbes SVG et widget bureau flottant</li>
+              <li>Multi-sources Prometheus avec découverte automatique <code>node_exporter</code></li>
+              <li>Console serveurs SSH (xterm.js) et explorateur SFTP en lecture seule par défaut</li>
+              <li>Secrets stockés dans le Gestionnaire d'identifiants Windows, jamais en clair</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Outil léger et open source pour piloter son infrastructure au quotidien.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>Rust</li><li>Tauri</li><li>Svelte</li><li>TypeScript</li><li>Prometheus</li><li>SSH / SFTP</li>
+        </ul>
+      </article>
+
+      <!-- ===== Kalende ===== -->
+      <article class="project" data-tags="perso">
+        <div class="project-head">
+          <span class="project-kind">Projet</span>
+          <span class="project-domain">Web · Budget</span>
+          <a class="project-link" href="https://kalende.fr" target="_blank" rel="noopener noreferrer">kalende.fr ↗</a>
+        </div>
+        <h2>Kalende</h2>
+        <p class="project-lead">Suivi des abonnements, revenus et dépenses récurrentes du foyer au même endroit.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Centraliser simplement les échéances et charges récurrentes sans tableur ni service intrusif.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Gestion des abonnements, périodicités, dates de fin et revenus du foyer</li>
+              <li>Service disponible en ligne sur <code>kalende.fr</code></li>
+              <li>Architecture pensée pour l'auto-hébergement</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Application web en production, accessible gratuitement en ligne.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>Web</li><li>Auto-hébergement</li><li>Docker</li>
+        </ul>
+      </article>
+
+      <!-- ===== Onido ===== -->
+      <article class="project" data-tags="perso">
+        <div class="project-head">
+          <span class="project-kind">Projet</span>
+          <span class="project-domain">SaaS · Foyer</span>
+          <a class="project-link" href="https://onido.fr" target="_blank" rel="noopener noreferrer">onido.fr ↗</a>
+        </div>
+        <h2>Onido</h2>
+        <p class="project-lead">Onido, l'appli du foyer : le ticket de caisse remplit le stock, les dates de péremption sont surveillées, des idées de repas avec ce qu'il y a déjà, les garanties, les tâches et le budget.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Réunir la gestion quotidienne du foyer sur un socle unifié plutôt que d'éparpiller stocks, recettes, garanties, tâches et budget.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Import de tickets de caisse (photo ou PDF) pour alimenter le stock alimentaire et non alimentaire</li>
+              <li>Surveillance des dates de péremption et idées de repas à partir de ce qu'il y a déjà</li>
+              <li>Suivi des garanties, des tâches et du budget sur un socle unifié</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Application unifiée pour le foyer (site en cours de refonte sur <code>onido.fr</code>).</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>SaaS</li><li>Stock &amp; recettes</li><li>Garanties</li><li>Tâches &amp; budget</li>
+        </ul>
+      </article>
+
+      <!-- ===== Wace ===== -->
+      <article class="project" data-tags="perso">
+        <div class="project-head">
+          <span class="project-kind">Studio</span>
+          <span class="project-domain">Web · Vitrine &amp; sur-mesure</span>
+          <a class="project-link" href="https://wace.studio" target="_blank" rel="noopener noreferrer">wace.studio ↗</a>
+        </div>
+        <h2>Wace</h2>
+        <p class="project-lead">Studio web normand dédié aux sites vitrines, sites sur mesure et refontes.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Accompagner les entreprises locales du premier échange jusqu'à la mise en ligne avec un design clair.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Conception du site vitrine <code>wace.studio</code> et présentation des offres</li>
+              <li>Mise en place des outils internes du studio (auto-hébergés sur OVHcloud)</li>
+              <li>Déploiement et exploitation continue de la plateforme</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Vitrine en ligne et socle technique prêt pour les projets clients.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>wace.studio</li><li>Design web</li><li>Auto-hébergement</li><li>OVHcloud</li>
+        </ul>
+      </article>
 
       <!-- ===== PoC APISIX ===== -->
       <article class="project" data-tags="api-gateway">
@@ -274,28 +426,25 @@
 
     </section>
 
-    <section class="cta">
-      <p>Envie d'en discuter ?</p>
-      <a href="https://www.linkedin.com/in/r-chvrt/" class="button" target="_blank" rel="noopener noreferrer">Me contacter sur LinkedIn</a>
-    </section>
+    <div class="section-inner">
+      <section class="cta">
+        <p>Envie d'en discuter ?</p>
+        <a href="https://www.linkedin.com/in/r-chvrt/" class="button" target="_blank" rel="noopener noreferrer">Me contacter sur LinkedIn</a>
+      </section>
+    </div>
 
   </section>
 
-  <section class="portfolio onepage-section" id="infra" aria-labelledby="infra-title">
+  <section class="portfolio onepage-section infra-section" id="infra" aria-labelledby="infra-title">
 
-    <section class="hero">
-      <p class="eyebrow">// infra</p>
-      <h2 class="hero-title" id="infra-title">Mon infra</h2>
-      <p class="subtitle">
-        Côté IA, une équipe d'agents branchée sur plusieurs modèles. Côté OPS, les serveurs, domaines et services auto-hébergés qui font tourner le reste.
-      </p>
-    </section>
-
-    <div class="tabs-wrap">
-      <div class="tabs" role="tablist" aria-label="Parties de l'infra" data-active="ia">
-        <button type="button" class="tab" role="tab" id="tab-ia" aria-controls="panel-ia" aria-selected="true" data-panel="ia">IA</button>
-        <button type="button" class="tab" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" data-panel="ops" tabindex="-1">OPS</button>
-      </div>
+    <div class="section-inner">
+      <section class="hero">
+        <p class="eyebrow">// infra</p>
+        <h2 class="hero-title" id="infra-title">Mon infra</h2>
+        <p class="subtitle">
+          Côté IA, une équipe d'agents branchée sur plusieurs modèles. Côté OPS, les serveurs, domaines et services auto-hébergés qui font tourner le reste.
+        </p>
+      </section>
     </div>
 
     <div class="panels">
@@ -303,6 +452,7 @@
 
         <!-- ===================== PANNEAU IA ===================== -->
         <section class="panel" id="panel-ia" role="tabpanel" aria-labelledby="tab-ia">
+          <div class="section-inner">
 
           <div class="stats reveal">
             <div class="stat"><span class="stat-value" data-count="34">34</span><span class="stat-label">agents enregistrés</span></div>
@@ -396,15 +546,17 @@
             </div>
           </section>
 
+          </div>
         </section>
 
         <!-- ===================== PANNEAU OPS ===================== -->
         <section class="panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops" inert>
+          <div class="section-inner">
 
           <div class="stats stats-3 reveal">
             <div class="stat"><span class="stat-value" data-count="3">3</span><span class="stat-label">serveurs dédiés (Debian 13)</span></div>
             <div class="stat"><span class="stat-value">&gt; 150</span><span class="stat-label">conteneurs Docker Compose</span></div>
-            <div class="stat"><span class="stat-value" data-count="5">5</span><span class="stat-label">noms de domaine</span></div>
+            <div class="stat"><span class="stat-value" data-count="7">7</span><span class="stat-label">noms de domaine</span></div>
           </div>
 
           <section class="block reveal">
@@ -415,7 +567,7 @@
             <div class="flow">
               <div class="flow-node">
                 <span class="flow-kicker">dns</span>
-                <strong>5 domaines</strong>
+                <strong>7 domaines</strong>
                 <span class="flow-sub">OVHcloud · Cloudflare · DNS interne séparé</span>
               </div>
               <div class="flow-arrow" aria-hidden="true"></div>
@@ -537,6 +689,8 @@
                   <tr><td>chevrot.ovh</td><td>Site perso &amp; portfolio · GitHub Pages</td></tr>
                   <tr><td>romain-c.fr</td><td>Redirection vers le site perso</td></tr>
                   <tr><td>wace.studio</td><td>Site vitrine et outils du studio</td></tr>
+                  <tr><td>kalende.fr</td><td>Suivi des abonnements et dépenses récurrentes</td></tr>
+                  <tr><td>onido.fr</td><td>Application de gestion du foyer (stock, recettes, garanties, tâches, budget)</td></tr>
                   <tr class="muted"><td>+ 2 domaines</td><td>internes, non listés</td></tr>
                 </tbody>
               </table>
@@ -590,8 +744,16 @@
             </div>
           </section>
 
+          </div>
         </section>
 
+      </div>
+    </div>
+
+    <div class="tabs-wrap tabs-bottom">
+      <div class="tabs" role="tablist" aria-label="Parties de l'infra" data-active="ia">
+        <button type="button" class="tab" role="tab" id="tab-ia" aria-controls="panel-ia" aria-selected="true" data-panel="ia">IA</button>
+        <button type="button" class="tab" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" data-panel="ops" tabindex="-1">OPS</button>
       </div>
     </div>
 
@@ -606,9 +768,59 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Filtrage des projets
+    // Filtrage et défilement horizontal des projets
     const filters = document.querySelectorAll('.filter');
-    const projects = document.querySelectorAll('.project');
+    const projects = [...document.querySelectorAll('.project')];
+    const projectsTrack = document.getElementById('projects-track');
+    const prevBtn = document.getElementById('projects-prev');
+    const nextBtn = document.getElementById('projects-next');
+    const counterEl = document.getElementById('projects-counter');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const visibleProjects = () => projects.filter(p => !p.classList.contains('hidden'));
+
+    function updateProjectsUI() {
+      const list = visibleProjects();
+      if (!list.length) {
+        counterEl.textContent = '0 / 0';
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+      const trackRect = projectsTrack.getBoundingClientRect();
+      const padLeft = parseFloat(getComputedStyle(projectsTrack).paddingLeft) || 0;
+      const anchor = trackRect.left + padLeft;
+      let idx = 0;
+      let bestDist = Infinity;
+      list.forEach((card, i) => {
+        const dist = Math.abs(card.getBoundingClientRect().left - anchor);
+        if (dist < bestDist) { bestDist = dist; idx = i; }
+      });
+      const atStart = projectsTrack.scrollLeft <= 2;
+      const atEnd = projectsTrack.scrollLeft + projectsTrack.clientWidth >= projectsTrack.scrollWidth - 2;
+      if (atEnd && !atStart) idx = list.length - 1;
+      counterEl.textContent = `${idx + 1} / ${list.length}`;
+      prevBtn.disabled = atStart;
+      nextBtn.disabled = atEnd;
+    }
+
+    function scrollProjects(dir) {
+      const list = visibleProjects();
+      if (!list.length) return;
+      const gap = parseFloat(getComputedStyle(projectsTrack).columnGap || getComputedStyle(projectsTrack).gap) || 24;
+      const step = list[0].offsetWidth + gap;
+      projectsTrack.scrollBy({ left: dir * step, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    prevBtn.addEventListener('click', () => scrollProjects(-1));
+    nextBtn.addEventListener('click', () => scrollProjects(1));
+    projectsTrack.addEventListener('scroll', updateProjectsUI, { passive: true });
+    projectsTrack.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); scrollProjects(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); scrollProjects(-1); }
+    });
+    window.addEventListener('resize', updateProjectsUI);
+
     filters.forEach(btn => {
       btn.addEventListener('click', () => {
         filters.forEach(b => b.classList.remove('active'));
@@ -617,20 +829,24 @@
         projects.forEach(p => {
           const match = f === 'all' || p.dataset.tags.split(' ').includes(f);
           p.classList.toggle('hidden', !match);
+          if (match) p.classList.add('visible');
         });
+        projectsTrack.scrollTo({ left: 0, behavior: 'auto' });
+        updateProjectsUI();
       });
     });
 
-    // Apparition au scroll
+    // Apparition au scroll de la piste horizontale
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          projects.forEach(p => p.classList.add('visible'));
+          io.unobserve(e.target);
+        }
       });
-    }, { threshold: 0.15 });
-    projects.forEach(p => io.observe(p));
-
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }, { threshold: 0.05 });
+    io.observe(projectsTrack);
+    updateProjectsUI();
 
     // ---------- Compteurs animés ----------
     function countUp(el) {
@@ -658,7 +874,6 @@
 
     // ---------- Onglets IA / OPS (panneaux horizontaux) ----------
     const tabsEl = document.querySelector('.tabs');
-    const tabsWrap = document.querySelector('.tabs-wrap');
     const tabs = document.querySelectorAll('.tab');
     const track = document.querySelector('.panels-track');
     const panelsEl = document.querySelector('.panels');
@@ -684,9 +899,9 @@
       fitHeight();
       if (hash) history.replaceState(null, '', '#' + name);
 
-      // Si on a scrollé plus bas que les onglets, on remonte au début du panneau
+      // Si on a scrollé plus bas que le début des panneaux, on remonte au début du panneau
       if (scroll) {
-        const top = tabsWrap.getBoundingClientRect().top + window.scrollY - 70;
+        const top = panelsEl.getBoundingClientRect().top + window.scrollY - 88;
         if (window.scrollY > top) window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
       }
     }
