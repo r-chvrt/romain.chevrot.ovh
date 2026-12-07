@@ -796,9 +796,12 @@
         const dist = Math.abs(card.getBoundingClientRect().left - anchor);
         if (dist < bestDist) { bestDist = dist; idx = i; }
       });
+      const atStart = projectsTrack.scrollLeft <= 2;
+      const atEnd = projectsTrack.scrollLeft + projectsTrack.clientWidth >= projectsTrack.scrollWidth - 2;
+      if (atEnd && !atStart) idx = list.length - 1;
       counterEl.textContent = `${idx + 1} / ${list.length}`;
-      prevBtn.disabled = projectsTrack.scrollLeft <= 2;
-      nextBtn.disabled = projectsTrack.scrollLeft + projectsTrack.clientWidth >= projectsTrack.scrollWidth - 2;
+      prevBtn.disabled = atStart;
+      nextBtn.disabled = atEnd;
     }
 
     function scrollProjects(dir) {
@@ -871,7 +874,6 @@
 
     // ---------- Onglets IA / OPS (panneaux horizontaux) ----------
     const tabsEl = document.querySelector('.tabs');
-    const tabsWrap = document.querySelector('.tabs-wrap');
     const tabs = document.querySelectorAll('.tab');
     const track = document.querySelector('.panels-track');
     const panelsEl = document.querySelector('.panels');

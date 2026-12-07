@@ -1673,6 +1673,10 @@ html { scroll-padding-top: 72px; }
   flex-direction: column;
 }
 
+.onepage .project.hidden {
+  display: none;
+}
+
 .onepage .project .stack {
   margin-top: auto;
 }
@@ -1751,7 +1755,7 @@ html { scroll-padding-top: 72px; }
   }
 
   .onepage .project {
-    flex-basis: calc(100vw - 32px);
+    flex-basis: 100%;
   }
 
   .project-link {
