@@ -69,12 +69,13 @@
 
   <main>
   <section class="portfolio onepage-section" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="section-inner">
 
     <section class="hero">
       <p class="eyebrow">// portfolio</p>
       <h2 class="hero-title" id="portfolio-title">Portfolio</h2>
       <p class="subtitle">
-        Expertise, parcours et projets menés en mission : API Gateway, sécurité des secrets et plateformes Kubernetes / OpenShift.
+        Expertise, parcours, missions et projets personnels : API Gateway, sécurité des secrets, Kubernetes / OpenShift et outils maison.
       </p>
     </section>
 
@@ -127,15 +128,165 @@
       <h2>Quelques réalisations</h2>
     </section>
 
-    <div class="filters" aria-label="Filtrer les réalisations">
-      <button type="button" class="filter active" data-filter="all">Tous</button>
-      <button type="button" class="filter" data-filter="api-gateway">API Gateway</button>
-      <button type="button" class="filter" data-filter="securite">Sécurité</button>
-      <button type="button" class="filter" data-filter="cicd">CI/CD</button>
-      <button type="button" class="filter" data-filter="openshift">OpenShift</button>
+    <div class="projects-toolbar">
+      <div class="filters" aria-label="Filtrer les réalisations">
+        <button type="button" class="filter active" data-filter="all">Tous</button>
+        <button type="button" class="filter" data-filter="perso">Projets</button>
+        <button type="button" class="filter" data-filter="api-gateway">API Gateway</button>
+        <button type="button" class="filter" data-filter="securite">Sécurité</button>
+        <button type="button" class="filter" data-filter="cicd">CI/CD</button>
+        <button type="button" class="filter" data-filter="openshift">OpenShift</button>
+      </div>
+      <div class="projects-controls" aria-label="Navigation horizontale des projets">
+        <span class="projects-counter" id="projects-counter" aria-live="polite">1 / 8</span>
+        <button type="button" class="carousel-btn" id="projects-prev" aria-label="Projet précédent">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="carousel-btn" id="projects-next" aria-label="Projet suivant">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
     </div>
 
-    <section class="projects">
+    </div>
+
+    <section class="projects" id="projects-track" tabindex="0" aria-label="Liste des projets à défilement horizontal">
+
+      <!-- ===== Pharos ===== -->
+      <article class="project" data-tags="perso">
+        <div class="project-head">
+          <span class="project-kind">Projet</span>
+          <span class="project-domain">Supervision · Windows</span>
+          <a class="project-link" href="https://github.com/r-chvrt/pharos" target="_blank" rel="noopener noreferrer">github.com/r-chvrt/pharos ↗</a>
+        </div>
+        <h2>Pharos</h2>
+        <p class="project-lead">Application Windows native dans la zone de notification pour surveiller des serveurs Linux via Prometheus et ouvrir une console SSH/SFTP.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Garder un œil permanent sur l'état des serveurs (CPU, RAM, disques, réseau) sans laisser un navigateur ouvert.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Icône tray colorée, flyout léger avec courbes SVG et widget bureau flottant</li>
+              <li>Multi-sources Prometheus avec découverte automatique <code>node_exporter</code></li>
+              <li>Console serveurs SSH (xterm.js) et explorateur SFTP en lecture seule par défaut</li>
+              <li>Secrets stockés dans le Gestionnaire d'identifiants Windows, jamais en clair</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Outil léger et open source pour piloter son infrastructure au quotidien.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>Rust</li><li>Tauri</li><li>Svelte</li><li>TypeScript</li><li>Prometheus</li><li>SSH / SFTP</li>
+        </ul>
+      </article>
+
+      <!-- ===== Kalende ===== -->
+      <article class="project" data-tags="perso">
+        <div class="project-head">
+          <span class="project-kind">Projet</span>
+          <span class="project-domain">Web · Budget</span>
+          <a class="project-link" href="https://kalende.fr" target="_blank" rel="noopener noreferrer">kalende.fr ↗</a>
+        </div>
+        <h2>Kalende</h2>
+        <p class="project-lead">Suivi des abonnements, revenus et dépenses récurrentes du foyer au même endroit.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Centraliser simplement les échéances et charges récurrentes sans tableur ni service intrusif.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Gestion des abonnements, périodicités, dates de fin et revenus du foyer</li>
+              <li>Service disponible en ligne sur <code>kalende.fr</code></li>
+              <li>Architecture pensée pour l'auto-hébergement</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Application web en production, accessible gratuitement en ligne.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>Web</li><li>Auto-hébergement</li><li>Docker</li>
+        </ul>
+      </article>
+
+      <!-- ===== Onido ===== -->
+      <article class="project" data-tags="perso">
+        <div class="project-head">
+          <span class="project-kind">Projet</span>
+          <span class="project-domain">Web</span>
+          <a class="project-link" href="https://onido.fr" target="_blank" rel="noopener noreferrer">onido.fr ↗</a>
+        </div>
+        <h2>Onido</h2>
+        <p class="project-lead">Projet personnel hébergé sur <code>onido.fr</code> — description à compléter.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>À compléter.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Mise en ligne et hébergement sur <code>onido.fr</code></li>
+              <li>Détails fonctionnels et techniques à compléter</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>À compléter.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>Web</li><li>onido.fr</li>
+        </ul>
+      </article>
+
+      <!-- ===== Wace ===== -->
+      <article class="project" data-tags="perso">
+        <div class="project-head">
+          <span class="project-kind">Studio</span>
+          <span class="project-domain">Web · Vitrine &amp; sur-mesure</span>
+          <a class="project-link" href="https://wace.studio" target="_blank" rel="noopener noreferrer">wace.studio ↗</a>
+        </div>
+        <h2>Wace</h2>
+        <p class="project-lead">Studio web normand dédié aux sites vitrines, sites sur mesure et refontes.</p>
+
+        <div class="project-body">
+          <div class="project-block">
+            <h3>Contexte</h3>
+            <p>Accompagner les entreprises locales du premier échange jusqu'à la mise en ligne avec un design clair.</p>
+          </div>
+          <div class="project-block">
+            <h3>Réalisé</h3>
+            <ul>
+              <li>Conception du site vitrine <code>wace.studio</code> et présentation des offres</li>
+              <li>Mise en place des outils internes du studio (auto-hébergés sur OVHcloud)</li>
+              <li>Déploiement et exploitation continue de la plateforme</li>
+            </ul>
+          </div>
+          <div class="project-block result">
+            <h3>Résultat</h3>
+            <p>Vitrine en ligne et socle technique prêt pour les projets clients.</p>
+          </div>
+        </div>
+
+        <ul class="stack">
+          <li>wace.studio</li><li>Design web</li><li>Auto-hébergement</li><li>OVHcloud</li>
+        </ul>
+      </article>
 
       <!-- ===== PoC APISIX ===== -->
       <article class="project" data-tags="api-gateway">
