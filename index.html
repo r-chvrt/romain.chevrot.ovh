@@ -68,10 +68,10 @@
   </header>
 
   <main>
-  <section class="portfolio onepage-section" id="portfolio" aria-labelledby="portfolio-title">
-    <header class="portfolio-header">
+  <section class="showcase onepage-section" id="portfolio" aria-labelledby="portfolio-title">
+    <header class="showcase-header">
       <h2 id="portfolio-title">Portfolio</h2>
-      <div class="projects-controls" role="group" aria-label="Défilement des réalisations" hidden>
+      <div class="carousel-controls" role="group" aria-label="Défilement des réalisations" hidden>
         <button type="button" class="carousel-btn" id="projects-prev" aria-controls="projects-track" aria-label="Défiler vers la gauche">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
@@ -81,9 +81,9 @@
       </div>
     </header>
 
-    <div class="projects" id="projects-track" role="region" aria-label="Réalisations à défilement horizontal" tabindex="0">
+    <div class="carousel-track" id="projects-track" role="region" aria-label="Réalisations à défilement horizontal" tabindex="0">
       <section class="project-group" aria-labelledby="projects-poc">
-        <h3 id="projects-poc">PoC</h3>
+        <h3 id="projects-poc" data-slide>PoC</h3>
         <!-- ===== PoC APISIX ===== -->
         <article class="project" tabindex="0" aria-labelledby="project-apisix">
           <div class="project-head">
@@ -117,7 +117,7 @@
           </ul>
         </article>
         <!-- ===== PoC Vault / Kong ===== -->
-        <article class="project" tabindex="0" aria-labelledby="project-vault-kong">
+        <article class="project" tabindex="0" aria-labelledby="project-vault-kong" data-slide>
           <div class="project-head">
             <span class="project-domain">API Gateway · Sécurité</span>
           </div>
@@ -151,7 +151,7 @@
       </section>
 
       <section class="project-group" aria-labelledby="projects-pro">
-        <h3 id="projects-pro">Pro</h3>
+        <h3 id="projects-pro" data-slide>Pro</h3>
         <!-- ===== Kong Portal (résumé de conf) ===== -->
         <article class="project" tabindex="0" aria-labelledby="project-kong-portal">
           <div class="project-head">
@@ -185,7 +185,7 @@
           </ul>
         </article>
         <!-- ===== Migration OpenShift 3 -> 4 ===== -->
-        <article class="project" tabindex="0" aria-labelledby="project-openshift">
+        <article class="project" tabindex="0" aria-labelledby="project-openshift" data-slide>
           <div class="project-head">
             <span class="project-kind">Migration</span>
             <span class="project-domain">OpenShift</span>
@@ -220,7 +220,7 @@
       </section>
 
       <section class="project-group" aria-labelledby="projects-perso">
-        <h3 id="projects-perso">Perso</h3>
+        <h3 id="projects-perso" data-slide>Perso</h3>
         <!-- ===== Pharos ===== -->
         <article class="project" tabindex="0" aria-labelledby="project-pharos">
           <div class="project-head">
@@ -255,7 +255,7 @@
           </ul>
         </article>
         <!-- ===== Kalende ===== -->
-        <article class="project" tabindex="0" aria-labelledby="project-kalende">
+        <article class="project" tabindex="0" aria-labelledby="project-kalende" data-slide>
           <div class="project-head">
             <span class="project-domain">Web · Budget</span>
             <a class="project-link" href="https://kalende.fr" target="_blank" rel="noopener noreferrer">kalende.fr ↗</a>
@@ -287,7 +287,7 @@
           </ul>
         </article>
         <!-- ===== Onido ===== -->
-        <article class="project" tabindex="0" aria-labelledby="project-onido">
+        <article class="project" tabindex="0" aria-labelledby="project-onido" data-slide>
           <div class="project-head">
             <span class="project-domain">SaaS · Foyer</span>
             <a class="project-link" href="https://onido.fr" target="_blank" rel="noopener noreferrer">onido.fr ↗</a>
@@ -319,7 +319,7 @@
           </ul>
         </article>
         <!-- ===== Wace ===== -->
-        <article class="project" tabindex="0" aria-labelledby="project-wace">
+        <article class="project" tabindex="0" aria-labelledby="project-wace" data-slide>
           <div class="project-head">
             <span class="project-kind">Studio</span>
             <span class="project-domain">Web · Vitrine &amp; sur-mesure</span>
@@ -355,40 +355,37 @@
     </div>
   </section>
 
-  <section class="portfolio onepage-section" id="infra" aria-labelledby="infra-title">
-
-    <section class="hero">
-      <p class="eyebrow">// infra</p>
-      <h2 class="hero-title" id="infra-title">Mon infra</h2>
-      <p class="subtitle">
-        Côté IA, une équipe d'agents branchée sur plusieurs modèles. Côté OPS, les serveurs, domaines et services auto-hébergés qui font tourner le reste.
-      </p>
-    </section>
-
-    <div class="tabs-wrap">
-      <div class="tabs" role="tablist" aria-label="Parties de l'infra" data-active="ia">
-        <button type="button" class="tab" role="tab" id="tab-ia" aria-controls="panel-ia" aria-selected="true" data-panel="ia">IA</button>
-        <button type="button" class="tab" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" data-panel="ops" tabindex="-1">OPS</button>
+  <section class="showcase onepage-section" id="infra" aria-labelledby="infra-title">
+    <header class="showcase-header">
+      <h2 id="infra-title">Infrastructure</h2>
+      <div class="carousel-controls infra-controls" role="group" aria-label="Navigation entre Infra et OPS" hidden>
+        <button type="button" class="carousel-btn" id="infra-prev" aria-controls="infra-track" aria-label="Afficher Infra">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          Infra
+        </button>
+        <button type="button" class="carousel-btn" id="infra-next" aria-controls="infra-track" aria-label="Afficher OPS">
+          OPS
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
       </div>
-    </div>
+    </header>
 
-    <div class="panels">
-      <div class="panels-track" data-active="ia">
-
-        <!-- ===================== PANNEAU IA ===================== -->
-        <section class="panel" id="panel-ia" role="tabpanel" aria-labelledby="tab-ia">
-
-          <div class="stats reveal">
+    <div class="carousel-track" id="infra-track" role="region" aria-label="Infra et OPS à défilement horizontal" tabindex="0">
+      <section class="infra-slide" id="infra-ai" data-slide>
+        <h3 id="ia-heading">Infra</h3>
+        <div class="infra-content" role="region" aria-labelledby="ia-heading" tabindex="0">
+          <p class="infra-summary">Les agents, les modèles et les outils qui les relient.</p>
+          <div class="stats">
             <div class="stat"><span class="stat-value" data-count="34">34</span><span class="stat-label">agents enregistrés</span></div>
             <div class="stat"><span class="stat-value" data-count="31">31</span><span class="stat-label">équipiers</span></div>
             <div class="stat"><span class="stat-value" data-count="3">3</span><span class="stat-label">agents techniques</span></div>
             <div class="stat"><span class="stat-value" data-count="8">8</span><span class="stat-label">rôles</span></div>
           </div>
 
-          <section class="block reveal">
+          <section class="block">
             <div class="block-title">
               <p class="eyebrow">01 · architecture</p>
-              <h2>Vue d'ensemble</h2>
+              <h4>Vue d'ensemble</h4>
             </div>
             <div class="flow">
               <div class="flow-node">
@@ -417,10 +414,10 @@
             </div>
           </section>
 
-          <section class="block reveal">
+          <section class="block">
             <div class="block-title">
               <p class="eyebrow">02 · organisation</p>
-              <h2>Les agents</h2>
+              <h4>Les agents</h4>
               <p class="block-sub">Des équipes organisées par projet, appuyées par 3 agents techniques.</p>
             </div>
             <div class="org">
@@ -445,22 +442,22 @@
             </div>
           </section>
 
-          <section class="block reveal">
+          <section class="block">
             <div class="block-title">
               <p class="eyebrow">03 · harness</p>
-              <h2>Le harness</h2>
+              <h4>Le harness</h4>
               <p class="block-sub">La couche qui relie les agents aux modèles et aux outils.</p>
             </div>
             <div class="timeline">
               <div class="timeline-col now">
-                <h3>Aujourd'hui</h3>
+                <h5>Aujourd'hui</h5>
                 <ul>
                   <li><strong>OpenBot</strong><span>plateforme d'agents en production</span></li>
                   <li><strong>hermes-agent</strong><span>harness d'orchestration</span></li>
                 </ul>
               </div>
               <div class="timeline-col">
-                <h3>Avant</h3>
+                <h5>Avant</h5>
                 <ul>
                   <li><strong>Timon</strong></li>
                   <li><strong>T3Code</strong></li>
@@ -469,22 +466,23 @@
               </div>
             </div>
           </section>
+        </div>
+      </section>
 
-        </section>
-
-        <!-- ===================== PANNEAU OPS ===================== -->
-        <section class="panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops" inert>
-
-          <div class="stats stats-3 reveal">
+      <section class="infra-slide" id="infra-ops" data-slide>
+        <h3 id="ops-heading">OPS</h3>
+        <div class="infra-content" role="region" aria-labelledby="ops-heading" tabindex="0">
+          <p class="infra-summary">Les serveurs, domaines et services auto-hébergés.</p>
+          <div class="stats stats-3">
             <div class="stat"><span class="stat-value" data-count="3">3</span><span class="stat-label">serveurs dédiés (Debian 13)</span></div>
             <div class="stat"><span class="stat-value">&gt; 150</span><span class="stat-label">conteneurs Docker Compose</span></div>
             <div class="stat"><span class="stat-value" data-count="7">7</span><span class="stat-label">noms de domaine</span></div>
           </div>
 
-          <section class="block reveal">
+          <section class="block">
             <div class="block-title">
               <p class="eyebrow">01 · topologie</p>
-              <h2>Vue d'ensemble</h2>
+              <h4>Vue d'ensemble</h4>
             </div>
             <div class="flow">
               <div class="flow-node">
@@ -513,10 +511,10 @@
             </div>
           </section>
 
-          <section class="block reveal">
+          <section class="block">
             <div class="block-title">
               <p class="eyebrow">02 · serveurs</p>
-              <h2>Les serveurs</h2>
+              <h4>Les serveurs</h4>
             </div>
 
             <div class="servers servers-3">
@@ -525,7 +523,7 @@
                   <span class="status-dot" aria-hidden="true"></span>
                   <span class="flow-kicker">homelab</span>
                 </div>
-                <h3>Serveur maison</h3>
+                <h5>Serveur maison</h5>
                 <p class="server-role">Labo, médias, cloud perso, supervision et projets personnels.</p>
                 <dl class="specs">
                   <div><dt>cpu</dt><dd>Intel Core i5-12600K</dd></div>
@@ -546,7 +544,7 @@
                   <span class="status-dot" aria-hidden="true"></span>
                   <span class="flow-kicker">datacenter · OVHcloud</span>
                 </div>
-                <h3>Premier serveur OVHcloud</h3>
+                <h5>Premier serveur OVHcloud</h5>
                 <p class="server-role">Outils d'équipe, studio et site vitrine.</p>
                 <dl class="specs">
                   <div><dt>cpu</dt><dd>Intel Xeon D-1521</dd></div>
@@ -566,7 +564,7 @@
                   <span class="status-dot" aria-hidden="true"></span>
                   <span class="flow-kicker">datacenter · OVHcloud</span>
                 </div>
-                <h3>Second serveur OVHcloud</h3>
+                <h5>Second serveur OVHcloud</h5>
                 <p class="server-role">Forge logicielle auto-hébergée et plateforme d'agents.</p>
                 <dl class="specs">
                   <div><dt>cpu</dt><dd>Intel Xeon E3-1270 v6</dd></div>
@@ -589,14 +587,14 @@
 
             <p class="note">
               Les agents OpenBot tournent sur le second serveur OVHcloud, sauvegardé et isolé du serveur maison.
-              <button type="button" class="link-btn" data-goto="ia">Voir l'onglet IA →</button>
+              <a class="link-btn" href="#infra">Voir le volet Infra →</a>
             </p>
           </section>
 
-          <section class="block reveal">
+          <section class="block">
             <div class="block-title">
               <p class="eyebrow">03 · domaines</p>
-              <h2>Les domaines</h2>
+              <h4>Les domaines</h4>
             </div>
             <div class="terminal">
               <div class="terminal-bar">
@@ -619,14 +617,14 @@
             </div>
           </section>
 
-          <section class="block reveal">
+          <section class="block">
             <div class="block-title">
               <p class="eyebrow">04 · plateforme</p>
-              <h2>Réseau, sécurité &amp; exploitation</h2>
+              <h4>Réseau, sécurité &amp; exploitation</h4>
             </div>
 
             <div class="tiles-group">
-              <h3>réseau &amp; sécurité</h3>
+              <h5>réseau &amp; sécurité</h5>
               <div class="tiles">
                 <div class="role"><span class="role-icon">rp</span><strong>Reverse proxy</strong><p>Traefik sur les trois serveurs.</p></div>
                 <div class="role"><span class="role-icon">tls</span><strong>Certificats</strong><p>Let's Encrypt, validation par DNS.</p></div>
@@ -638,7 +636,7 @@
             </div>
 
             <div class="tiles-group">
-              <h3>exploitation</h3>
+              <h5>exploitation</h5>
               <div class="tiles">
                 <div class="role"><span class="role-icon">ci</span><strong>CI/CD</strong><p>GitLab CI auto-hébergé, runners sur les trois serveurs, SBOM vers Dependency-Track, images dans le registre interne.</p></div>
                 <div class="role"><span class="role-icon">upd</span><strong>Mises à jour</strong><p>Watchtower sur la maison et le premier OVHcloud, versions épinglées pour les services sensibles.</p></div>
@@ -650,10 +648,10 @@
             </div>
           </section>
 
-          <section class="block reveal">
+          <section class="block">
             <div class="block-title">
               <p class="eyebrow">05 · principes</p>
-              <h2>Choix structurants</h2>
+              <h4>Choix structurants</h4>
             </div>
             <div class="principles-box">
               <ul class="principles">
@@ -665,12 +663,9 @@
               </ul>
             </div>
           </section>
-
-        </section>
-
-      </div>
+        </div>
+      </section>
     </div>
-
   </section>
   </main>
 
@@ -684,43 +679,44 @@
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Le premier projet de chaque groupe avance avec son titre vertical.
-    const projectsTrack = document.getElementById('projects-track');
-    const stops = [...projectsTrack.querySelectorAll('.project-group > h3, .project ~ .project')];
-    const prevBtn = document.getElementById('projects-prev');
-    const nextBtn = document.getElementById('projects-next');
+    document.querySelectorAll('.carousel-track').forEach(track => {
+      const stops = [...track.querySelectorAll('[data-slide]')];
+      const controls = track.previousElementSibling.querySelector('.carousel-controls');
+      const [prevBtn, nextBtn] = controls.querySelectorAll('button');
 
-    function updateProjectControls() {
-      const end = projectsTrack.scrollWidth - projectsTrack.clientWidth;
-      prevBtn.setAttribute('aria-disabled', projectsTrack.scrollLeft <= 2);
-      nextBtn.setAttribute('aria-disabled', projectsTrack.scrollLeft >= end - 2);
-    }
-
-    function scrollProjects(direction) {
-      const start = stops[0].offsetLeft;
-      const end = projectsTrack.scrollWidth - projectsTrack.clientWidth;
-      const current = projectsTrack.scrollLeft;
-      const positions = stops.map(stop => Math.min(stop.offsetLeft - start, end));
-      const target = direction > 0
-        ? positions.find(left => left > current + 2)
-        : positions.findLast(left => left < current - 2);
-      if (target !== undefined) {
-        projectsTrack.scrollTo({ left: target, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+      function updateControls() {
+        const end = track.scrollWidth - track.clientWidth;
+        prevBtn.setAttribute('aria-disabled', track.scrollLeft <= 2);
+        nextBtn.setAttribute('aria-disabled', track.scrollLeft >= end - 2);
       }
-    }
 
-    prevBtn.addEventListener('click', () => scrollProjects(-1));
-    nextBtn.addEventListener('click', () => scrollProjects(1));
-    projectsTrack.addEventListener('scroll', updateProjectControls, { passive: true });
-    projectsTrack.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      scrollProjects(event.key === 'ArrowLeft' ? -1 : 1);
+      function scrollSlides(direction) {
+        const start = stops[0].offsetLeft;
+        const end = track.scrollWidth - track.clientWidth;
+        const current = track.scrollLeft;
+        const positions = stops.map(stop => Math.min(stop.offsetLeft - start, end));
+        const target = direction > 0
+          ? positions.find(left => left > current + 2)
+          : positions.findLast(left => left < current - 2);
+        if (target !== undefined) {
+          track.scrollTo({ left: target, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+        }
+      }
+
+      prevBtn.addEventListener('click', () => scrollSlides(-1));
+      nextBtn.addEventListener('click', () => scrollSlides(1));
+      track.addEventListener('scroll', updateControls, { passive: true });
+      track.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        scrollSlides(event.key === 'ArrowLeft' ? -1 : 1);
+      });
+
+      new ResizeObserver(updateControls).observe(track);
+      updateControls();
+      controls.hidden = false;
     });
-    new ResizeObserver(updateProjectControls).observe(projectsTrack);
-    updateProjectControls();
-    prevBtn.parentElement.hidden = false;
 
     // ---------- Compteurs animés ----------
     function countUp(el) {
@@ -735,70 +731,50 @@
       requestAnimationFrame(step);
     }
 
-    // ---------- Apparition au scroll ----------
-    const ioInfra = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('visible');
-        e.target.querySelectorAll('[data-count]').forEach(countUp);
-        ioInfra.unobserve(e.target);
+    const statsObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll('[data-count]').forEach(countUp);
+        statsObserver.unobserve(entry.target);
       });
     }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => ioInfra.observe(el));
+    document.querySelectorAll('#infra .stats').forEach(stats => statsObserver.observe(stats));
 
-    // ---------- Onglets IA / OPS (panneaux horizontaux) ----------
-    const tabsEl = document.querySelector('.tabs');
-    const tabsWrap = document.querySelector('.tabs-wrap');
-    const tabs = document.querySelectorAll('.tab');
-    const track = document.querySelector('.panels-track');
-    const panelsEl = document.querySelector('.panels');
-    const panels = { ia: document.getElementById('panel-ia'), ops: document.getElementById('panel-ops') };
-    let active = 'ia';
+    // Les liens historiques #ia, #ops et #global pointent toujours vers le bon volet.
+    const infra = document.getElementById('infra');
+    const infraTrack = document.getElementById('infra-track');
+    const [infraSlide, opsSlide] = infraTrack.children;
+    const infraHashes = ['#infra', '#ia', '#ops', '#global'];
+    const isOpsHash = hash => hash === '#ops' || hash === '#global';
 
-    function fitHeight() {
-      panelsEl.style.height = panels[active].offsetHeight + 'px';
+    function openInfraFromHash() {
+      const hash = location.hash.toLowerCase();
+      if (!infraHashes.includes(hash)) return;
+      infraTrack.scrollTo({ left: isOpsHash(hash) ? infraTrack.scrollWidth : 0, behavior: 'instant' });
+      if (hash !== '#infra') infra.scrollIntoView({ behavior: 'instant' });
     }
 
-    function show(name, { scroll = true, focus = false, hash = true } = {}) {
-      if (!panels[name]) return;
-      active = name;
-      tabsEl.dataset.active = name;
-      track.dataset.active = name;
-      tabs.forEach(t => {
-        const on = t.dataset.panel === name;
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
-        if (on && focus) t.focus();
-      });
-      Object.entries(panels).forEach(([k, p]) => p.inert = k !== name);
-      fitHeight();
-      if (hash) history.replaceState(null, '', '#' + name);
+    function updateInfraSlide() {
+      const end = infraTrack.scrollWidth - infraTrack.clientWidth;
+      const atInfra = infraTrack.scrollLeft <= 2;
+      const atOps = infraTrack.scrollLeft >= end - 2;
+      if (end <= 2 || (!atInfra && !atOps)) return;
 
-      // Si on a scrollé plus bas que le début des panneaux, on remonte au début du panneau
-      if (scroll) {
-        const top = panelsEl.getBoundingClientRect().top + window.scrollY - tabsWrap.offsetHeight - 80;
-        if (window.scrollY > top) window.scrollTo({ top, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+      const hiddenSlide = atOps ? infraSlide : opsSlide;
+      if (hiddenSlide.contains(document.activeElement)) infraTrack.focus({ preventScroll: true });
+      infraSlide.inert = atOps;
+      opsSlide.inert = atInfra;
+
+      const hash = location.hash.toLowerCase();
+      if (infraHashes.includes(hash) && isOpsHash(hash) !== atOps) {
+        history.replaceState(null, '', atOps ? '#ops' : '#infra');
       }
     }
 
-    tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.panel)));
-    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => show(b.dataset.goto)));
-
-    // Navigation clavier entre onglets (flèches gauche / droite)
-    tabsEl.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      e.preventDefault();
-      show(active === 'ia' ? 'ops' : 'ia', { focus: true });
-    });
-
-    new ResizeObserver(fitHeight).observe(panels.ia);
-    new ResizeObserver(fitHeight).observe(panels.ops);
-
-    // #ops (et l'ancien #global) ouvrent directement le panneau OPS
-    const initialHash = location.hash.toLowerCase();
-    show(['#ops', '#global'].includes(initialHash) ? 'ops' : 'ia', { scroll: false, hash: false });
-    // Anciens liens infra.html#ops / #ia / #global : on descend jusqu'à la section Infra
-    if (['#ops', '#ia', '#global'].includes(initialHash)) document.getElementById('infra').scrollIntoView();
+    infraTrack.addEventListener('scroll', updateInfraSlide, { passive: true });
+    openInfraFromHash();
+    updateInfraSlide();
+    window.addEventListener('hashchange', openInfraFromHash);
   </script>
 </body>
 </html>
