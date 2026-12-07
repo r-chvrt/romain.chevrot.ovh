@@ -7,26 +7,33 @@
   const pill = island && island.querySelector('.island-pill');
   if (!pill) return;
 
+  const dropdown = island.querySelector('.island-dropdown');
+  const summary = dropdown.querySelector('summary');
   const links = [...island.querySelectorAll('a[href^="#"]')];
+  const items = [...island.querySelectorAll(':scope > .island-link, :scope > .island-dropdown')];
+  const itemOf = link => dropdown.contains(link) ? dropdown : link;
   const sectionOf = new Map(links.map((link) => [link, document.getElementById(link.hash.slice(1))]));
   let current = island.querySelector('a[aria-current]') || links[0];
   let hovered = null;
+  let openedOnHover = false;
   let lockedUntilScrollEnds = false;
   let scrollEndTimer = 0;
   const hasScrollEnd = 'onscrollend' in window;
 
   const pillTarget = () => {
     if (hovered) return hovered;
-    const focused = links.find((link) => link === document.activeElement && link.matches(':focus-visible'));
-    return focused || current;
+    const focus = document.activeElement;
+    const focused = focus?.matches(':focus-visible') && items.find(item => item.contains(focus));
+    return focused || itemOf(current);
   };
 
   const render = (instant = false) => {
-    const link = pillTarget();
+    const item = pillTarget();
     if (instant) pill.setAttribute('data-instant', '');
-    pill.style.setProperty('--pill-x', link.offsetLeft + 'px');
-    pill.style.setProperty('--pill-w', link.offsetWidth + 'px');
-    pill.toggleAttribute('data-current', link === current);
+    pill.style.setProperty('--pill-x', item.offsetLeft + 'px');
+    pill.style.setProperty('--pill-w', item.offsetWidth + 'px');
+    pill.toggleAttribute('data-current', item === itemOf(current));
+    dropdown.toggleAttribute('data-current', itemOf(current) === dropdown);
     pill.setAttribute('data-shown', '');
     if (instant) requestAnimationFrame(() => requestAnimationFrame(() => pill.removeAttribute('data-instant')));
   };
@@ -56,18 +63,57 @@
     setCurrent(activeFromScroll());
   };
 
-  links.forEach((link) => {
-    link.addEventListener('pointerenter', () => { hovered = link; render(); });
-    link.addEventListener('focus', () => render());
-    link.addEventListener('blur', () => render());
-    link.addEventListener('click', () => {
+  function closeDropdown() {
+    dropdown.open = false;
+    openedOnHover = false;
+  }
+
+  dropdown.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && !dropdown.open) {
+      openedOnHover = true;
+      dropdown.open = true;
+    }
+  });
+  dropdown.addEventListener('pointerleave', () => {
+    if (openedOnHover && !dropdown.matches(':focus-within')) closeDropdown();
+  });
+  summary.addEventListener('click', event => {
+    if (openedOnHover && event.detail > 0) event.preventDefault();
+    openedOnHover = false;
+  });
+  dropdown.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !dropdown.open) return;
+    event.preventDefault();
+    closeDropdown();
+    summary.focus();
+  });
+  dropdown.addEventListener('focusout', event => {
+    if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) closeDropdown();
+  });
+  document.addEventListener('click', event => {
+    if (!dropdown.contains(event.target)) closeDropdown();
+  });
+
+  items.forEach(item => {
+    item.addEventListener('pointerenter', () => { hovered = item; render(); });
+  });
+  island.addEventListener('pointerleave', () => { hovered = null; render(); });
+  island.addEventListener('focusin', () => render());
+  island.addEventListener('focusout', () => requestAnimationFrame(() => render()));
+
+  links.forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (dropdown.contains(link)) {
+        closeDropdown();
+        sectionOf.get(link).focus({ preventScroll: true });
+      }
       setCurrent(link);
       lockedUntilScrollEnds = true;
       clearTimeout(scrollEndTimer);
       scrollEndTimer = setTimeout(unlock, 2500); // filet si aucun défilement n'a lieu
     });
   });
-  island.addEventListener('pointerleave', () => { hovered = null; render(); });
 
   addEventListener('scroll', () => {
     island.toggleAttribute('data-stuck', scrollY > 8);
