@@ -743,8 +743,16 @@
             </div>
           </section>
 
+          </div>
         </section>
 
+      </div>
+    </div>
+
+    <div class="tabs-wrap tabs-bottom">
+      <div class="tabs" role="tablist" aria-label="Parties de l'infra" data-active="ia">
+        <button type="button" class="tab" role="tab" id="tab-ia" aria-controls="panel-ia" aria-selected="true" data-panel="ia">IA</button>
+        <button type="button" class="tab" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" data-panel="ops" tabindex="-1">OPS</button>
       </div>
     </div>
 
@@ -759,9 +767,56 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Filtrage des projets
+    // Filtrage et défilement horizontal des projets
     const filters = document.querySelectorAll('.filter');
-    const projects = document.querySelectorAll('.project');
+    const projects = [...document.querySelectorAll('.project')];
+    const projectsTrack = document.getElementById('projects-track');
+    const prevBtn = document.getElementById('projects-prev');
+    const nextBtn = document.getElementById('projects-next');
+    const counterEl = document.getElementById('projects-counter');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const visibleProjects = () => projects.filter(p => !p.classList.contains('hidden'));
+
+    function updateProjectsUI() {
+      const list = visibleProjects();
+      if (!list.length) {
+        counterEl.textContent = '0 / 0';
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+      const trackRect = projectsTrack.getBoundingClientRect();
+      const padLeft = parseFloat(getComputedStyle(projectsTrack).paddingLeft) || 0;
+      const anchor = trackRect.left + padLeft;
+      let idx = 0;
+      let bestDist = Infinity;
+      list.forEach((card, i) => {
+        const dist = Math.abs(card.getBoundingClientRect().left - anchor);
+        if (dist < bestDist) { bestDist = dist; idx = i; }
+      });
+      counterEl.textContent = `${idx + 1} / ${list.length}`;
+      prevBtn.disabled = projectsTrack.scrollLeft <= 2;
+      nextBtn.disabled = projectsTrack.scrollLeft + projectsTrack.clientWidth >= projectsTrack.scrollWidth - 2;
+    }
+
+    function scrollProjects(dir) {
+      const list = visibleProjects();
+      if (!list.length) return;
+      const gap = parseFloat(getComputedStyle(projectsTrack).columnGap || getComputedStyle(projectsTrack).gap) || 24;
+      const step = list[0].offsetWidth + gap;
+      projectsTrack.scrollBy({ left: dir * step, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    prevBtn.addEventListener('click', () => scrollProjects(-1));
+    nextBtn.addEventListener('click', () => scrollProjects(1));
+    projectsTrack.addEventListener('scroll', updateProjectsUI, { passive: true });
+    projectsTrack.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); scrollProjects(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); scrollProjects(-1); }
+    });
+    window.addEventListener('resize', updateProjectsUI);
+
     filters.forEach(btn => {
       btn.addEventListener('click', () => {
         filters.forEach(b => b.classList.remove('active'));
@@ -770,20 +825,24 @@
         projects.forEach(p => {
           const match = f === 'all' || p.dataset.tags.split(' ').includes(f);
           p.classList.toggle('hidden', !match);
+          if (match) p.classList.add('visible');
         });
+        projectsTrack.scrollTo({ left: 0, behavior: 'auto' });
+        updateProjectsUI();
       });
     });
 
-    // Apparition au scroll
+    // Apparition au scroll de la piste horizontale
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          projects.forEach(p => p.classList.add('visible'));
+          io.unobserve(e.target);
+        }
       });
-    }, { threshold: 0.15 });
-    projects.forEach(p => io.observe(p));
-
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }, { threshold: 0.05 });
+    io.observe(projectsTrack);
+    updateProjectsUI();
 
     // ---------- Compteurs animés ----------
     function countUp(el) {
@@ -837,9 +896,9 @@
       fitHeight();
       if (hash) history.replaceState(null, '', '#' + name);
 
-      // Si on a scrollé plus bas que les onglets, on remonte au début du panneau
+      // Si on a scrollé plus bas que le début des panneaux, on remonte au début du panneau
       if (scroll) {
-        const top = tabsWrap.getBoundingClientRect().top + window.scrollY - 70;
+        const top = panelsEl.getBoundingClientRect().top + window.scrollY - 88;
         if (window.scrollY > top) window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
       }
     }
