@@ -52,6 +52,8 @@ a { color: inherit; text-underline-offset: .22em; }
 .s-intro h1 { font-size: clamp(3rem, 11vw, 10rem); font-weight: 700; letter-spacing: -.045em; line-height: .88; }
 .s-intro p { margin-top: 1.4rem; font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--muted-dark); }
 .s-intro p b { color: var(--on-dark); font-weight: 600; }
+.s-intro .contact { margin-top: .6rem; font-size: 1rem; }
+.s-intro .contact .url { display: inline-block; padding-block: .6rem; font-size: .95rem; color: var(--accent-dark); }
 .index { display: flex; flex-wrap: wrap; gap: .6rem clamp(1.2rem, 4vw, 3rem); margin-top: clamp(2.5rem, 9vh, 6rem); }
 .index a { text-decoration: none; display: grid; min-width: 5.5rem; padding-top: .7rem; border-top: 1px solid var(--line-dark); transition: border-color .2s; }
 .index a b { font-size: 2rem; line-height: 1; font-weight: 700; }
@@ -61,11 +63,11 @@ a { color: inherit; text-underline-offset: .22em; }
 /* Réalisations */
 .s-work { background: var(--light); color: var(--ink); }
 .s-work .big, .s-ops .big { font-size: clamp(6rem, 17vw, 13rem); }
-.strip { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: clamp(1.2rem, 4vh, 2.5rem); padding-bottom: .9rem; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.strip { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: clamp(1.2rem, 4vh, 2.5rem); padding: 10px 6px .9rem; margin-inline: -6px; scroll-padding-inline: 6px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
 .strip-group { display: flex; gap: .75rem; scroll-snap-align: start; }
 .vlabel { writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; color: var(--accent); }
-.card { flex: 0 0 clamp(14rem, 23vw, 17.5rem); display: grid; align-content: space-between; gap: 1.2rem; min-height: 11rem; padding: 1.1rem; background: var(--card); border: 1px solid var(--line-light); border-radius: 12px; transition: border-color .2s, transform .2s; }
-.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card { position: relative; flex: 0 0 clamp(14rem, 23vw, 17.5rem); display: grid; align-content: space-between; gap: 1.2rem; min-height: 11rem; padding: 1.1rem; background: var(--card); border: 1px solid var(--line-light); border-radius: 12px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.card:hover { z-index: 1; border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 6px 12px -6px rgb(15 17 18 / .25); }
 .card h3 { font-size: 1.2rem; font-weight: 650; letter-spacing: -.015em; }
 .card p { color: var(--muted-light); font-size: .93rem; margin-top: .3rem; }
 .card .tag { font-size: .8rem; color: var(--muted-light); }
